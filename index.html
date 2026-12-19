@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>.brand-mark{display:block;flex:0 0 48px;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 34%}.hero-copy>.hero-actions{margin-bottom:24px}</style>
+  <style>.brand-mark{display:block;flex:0 0 48px;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 34%}</style>
 </head>
 <body>
   <header class="site-header">
@@ -22,19 +22,34 @@
   </header>
 
   <main>
-    <section class="hero" id="accueil">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span> ÉMILIE DE LIMA · DIÉTÉTICIENNE-NUTRITIONNISTE</span>
-        <span class="eyebrow"><span class="dot"></span> ÉUn accompagnement nutritionnel axé sur la santé des femmes.</span>
-        <span class="eyebrow"><span class="dot"></span> ÉConsultations à Gap et en visioconférence</span>
-        <h1>Votre santé, vos besoins, <em>votre équilibre.</em></h1>
+        <p class="eyebrow hero-identity"><span class="dot" aria-hidden="true"></span> Émilie De Lima · Diététicienne-nutritionniste</p>
+        <p class="hero-specialty">Un accompagnement nutritionnel axé sur la santé des femmes, à chaque étape de leur vie.</p>
+
+        <h1 id="hero-title">Votre santé, vos besoins, <em>votre équilibre.</em></h1>
         <p class="lead">Un accompagnement personnalisé qui prend en compte votre alimentation, votre mode de vie et votre histoire.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#rendez-vous">Prendre rendez-vous <span aria-hidden="true">→</span></a><a class="text-link" href="#approche">Découvrir mon approche <span aria-hidden="true">↓</span></a></div>
-        <p class="body-large">La nutrition au service de la santé des femmes, à chaque étape de leur vie.</p>
-        
-        <div class="hero-note"><span class="note-icon">✳</span><span>Un accompagnement personnalisé<br><strong>avec écoute et bienveillance</strong></span></div>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#rendez-vous">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#approche">Découvrir mon approche <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero-details">
+          <p class="hero-location"><span class="hero-location-dot" aria-hidden="true"></span><span>Consultations à <strong>Gap</strong> et en <strong>visioconférence</strong></span></p>
+          <p class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span>Avec écoute et bienveillance.</span></p>
+        </div>
       </div>
-      <div class="hero-visual" role="img" aria-label="Table lumineuse garnie d’aliments frais et colorés"><div class="photo-shape"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85" alt="Légumes et ingrédients frais disposés sur une table"></div><div class="floating-card"><span class="card-flower">✿</span><span>À votre rythme,<br><strong>pas à pas.</strong></span></div><span class="visual-caption">LA NUTRITION AU SERVICE DE VOTRE SANTÉ</span></div>
+
+      <figure class="hero-visual">
+        <div class="photo-shape">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85" alt="Légumes et ingrédients frais disposés sur une table">
+        </div>
+        <figcaption class="floating-card">
+          <span class="card-flower" aria-hidden="true">✿</span>
+          <span>À votre rythme,<br><strong>pas à pas.</strong></span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="trust-strip" aria-label="Les valeurs de l’accompagnement"><span>ÉCOUTE SANS JUGEMENT</span><i></i><span>CONSEILS CONCRETS</span><i></i><span>APPROCHE PERSONNALISÉE</span><i></i><span>À VOTRE RYTHME</span></section>
