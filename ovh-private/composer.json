@@ -1,0 +1,12 @@
+{
+  "name": "emi-nutrition/contact",
+  "description": "Dépendances privées du formulaire administratif",
+  "require": {
+    "php": ">=8.3",
+    "phpmailer/phpmailer": "^7.0"
+  },
+  "config": {
+    "platform": { "php": "8.3.0" },
+    "sort-packages": true
+  }
+}

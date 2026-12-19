@@ -1,0 +1,26 @@
+/* Formulaire administratif : composants locaux, sans dépendance distante. */
+.contact-online{min-width:0;gap:0}
+.contact-online h3{font:500 24px/1.3 var(--serif);color:var(--purple-deep);margin:0 0 16px}
+.contact-online fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column}
+.contact-online fieldset:disabled{opacity:.65}
+.contact-online label{font-size:16px;line-height:1.5}
+.contact-online select{font:16px/1.5 var(--sans);background:var(--pale);color:var(--ink);border:1px solid var(--field-border);padding:12px;margin:0 0 16px;max-width:100%;width:100%;min-height:48px}
+.contact-online select:focus-visible,.contact-online a:focus-visible,.contact-online button:focus-visible{outline:2px solid var(--purple-deep);outline-offset:3px}
+.contact-online input{width:100%}
+.contact-online .contact-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:14px 0 20px;cursor:pointer}
+.contact-online .contact-check input{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:var(--purple-deep)}
+.contact-online .contact-required{font-size:14px;color:var(--muted);margin:0 0 12px}
+.contact-online .contact-privacy{font-size:14px;line-height:1.65;background:var(--lilac);padding:14px;margin:0 0 10px;color:var(--purple-deep)}
+.contact-online .contact-privacy p{margin:6px 0 0}
+.contact-online .contact-privacy a,.contact-online noscript a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.contact-online .contact-status{font-size:15px;line-height:1.6;border-left:3px solid var(--purple);background:var(--pale);padding:12px 14px;color:var(--ink);margin:0 0 16px;overflow-wrap:anywhere}
+.contact-online .contact-status[data-state="error"]{border-left-color:#9c3938;color:#702726;background:#fff2f1}
+.contact-online .contact-success{padding:18px;border:1px solid #6c9077;background:#f1f7f2;color:#315b40;margin-top:8px;line-height:1.6}
+.contact-online .contact-success h3{color:#315b40;margin-bottom:8px}
+.contact-online .contact-success p{margin:0 0 8px}
+.contact-online .contact-success p:last-child{margin-bottom:0}
+.contact-online [hidden]{display:none!important}
+.contact-online .button{width:100%;min-height:52px;align-self:stretch}
+.contact-online .button:disabled{cursor:not-allowed;opacity:.65}
+.contact-info small{font-size:14px;line-height:1.6}
+@media(max-width:700px){.contact-online{padding:20px}.contact-online .contact-status,.contact-online .contact-privacy{font-size:15px}}
