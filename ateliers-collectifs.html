@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4f8">
+  <meta name="description" content="Découvrez les ateliers collectifs d’Émilie De Lima, diététicienne-nutritionniste : des temps d’échange autour de l’alimentation, à construire selon les besoins du groupe.">
+  <title>Ateliers collectifs autour de l’alimentation | Émilie De Lima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .workshop-hero{padding:78px 7% 72px;background:linear-gradient(105deg,#f7f4f8 0%,#f3eff5 55%,#ece5f0 100%)}
+    .workshop-hero-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:8%;align-items:center}
+    .workshop-hero h1{font-size:clamp(44px,6vw,70px);max-width:720px;margin:20px 0}
+    .workshop-hero .lead{max-width:700px;color:var(--muted)}
+    .workshop-mark{width:210px;height:210px;margin:auto;border-radius:50%;background:var(--lilac);display:grid;place-items:center;color:var(--purple);font:100px/1 'Playfair Display',Georgia,serif;box-shadow:0 20px 50px #302b3510}
+    .workshop-layout{max-width:1080px;margin:auto;padding:70px 7% 82px}
+    .workshop-intro{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:start;margin-bottom:62px}
+    .workshop-intro h2,.theme-heading h2,.workshop-contact h2{font-size:clamp(34px,4vw,48px);line-height:1.2;margin:14px 0}
+    .workshop-intro p{color:var(--muted);font-size:14px}
+    .workshop-intro .body-large{color:#4e4355;font-size:21px}
+    .theme-section{padding:58px 6%;background:var(--cream)}
+    .theme-inner{max-width:1080px;margin:auto}
+    .theme-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px}
+    .theme-heading>p{max-width:460px;color:var(--muted);font-size:13px;margin:0 0 7px}
+    .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .theme-grid .service-card{min-height:205px;padding:24px 26px}
+    .theme-grid .service-card p{min-height:0}
+    .theme-grid .service-icon{background:var(--lilac)}
+    .workshop-note{margin:20px 0 0;color:var(--muted);font-size:11px}
+    .workshop-contact{margin-top:62px;padding:34px 38px;background:var(--purple-deep);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:32px}
+    .workshop-contact .section-kicker{color:#e6dcea}
+    .workshop-contact h2{margin:12px 0;font-size:35px}
+    .workshop-contact p{font-size:12px;color:#f0ebf2;max-width:610px;margin:0}
+    .workshop-contact .button{flex:none;background:var(--pale);color:var(--purple-deep)}
+    .workshop-back{font-size:11px;color:var(--purple-deep);font-weight:600;border-bottom:1px solid #c9bdce;padding-bottom:5px}
+    @media(max-width:700px){
+      .workshop-hero{padding:54px 7% 45px}.workshop-hero-inner{grid-template-columns:1fr;gap:30px}.workshop-mark{width:112px;height:112px;font-size:58px;justify-self:start;margin:0}
+      .workshop-layout{padding:48px 7% 62px}.workshop-intro{grid-template-columns:1fr;gap:10px;margin-bottom:42px}
+      .theme-section{padding:48px 7%}.theme-heading{align-items:flex-start;flex-direction:column;gap:10px}.theme-grid{grid-template-columns:1fr}.theme-grid .service-card{min-height:0}
+      .workshop-contact{margin-top:42px;padding:26px;align-items:flex-start;flex-direction:column;gap:20px}.workshop-contact h2{font-size:30px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a><a href="#approche">Mon approche</a><a href="#apropos">À propos</a><a href="#accompagnements">Mes accompagnements</a><a href="#consultations">Les consultations</a><a href="#ateliers">Ateliers et interventions</a><a href="#carnet">Carnet de conseils</a><a class="nav-cta" href="#rendez-vous">Prendre rendez-vous <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="workshop-hero">
+      <div class="workshop-hero-inner">
+        <div>
+          <div class="section-kicker">ATELIERS COLLECTIFS · ALIMENTATION &amp; NUTRITION</div>
+          <h1>Apprendre et échanger, <em>ensemble.</em></h1>
+          <p class="lead">Des temps collectifs pour parler d’alimentation sans jugement, partager des repères utiles et faire émerger des idées adaptées à la vie de tous les jours.</p>
+        </div>
+        <div class="workshop-mark" aria-hidden="true">✳</div>
+      </div>
+    </section>
+
+    <section class="workshop-layout" aria-labelledby="approche-ateliers">
+      <div class="workshop-intro">
+        <div><div class="section-kicker">UNE APPROCHE PARTICIPATIVE</div><h2 id="approche-ateliers">Un moment pour <em>comprendre et partager.</em></h2></div>
+        <div>
+          <p class="body-large">Un atelier est avant tout un espace d’échange : chacun·e arrive avec ses questions, ses habitudes et sa réalité.</p>
+          <p>Les contenus peuvent mêler apports simples, discussion et pistes concrètes. L’objectif n’est pas d’imposer des règles ni de rechercher une alimentation parfaite, mais de mieux comprendre certains sujets et d’identifier des repères qui ont du sens pour le groupe.</p>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+<footer class="footer"><a class="brand" href="#accueil" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a><p>Prendre soin de soi, avec douceur.</p><div><a href="#rendez-vous">Prendre rendez-vous</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div><small class="copyright">© 2026 Émilie De Lima · Tous droits réservés</small></footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
