@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4f8">
+  <meta name="description" content="Réservez votre consultation diététique avec Émilie De Lima, au cabinet à Gap ou en visioconférence.">
+  <title>Prendre rendez-vous — Émilie De Lima, diététicienne-nutritionniste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>.brand-mark{display:block;flex:0 0 48px;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 34%}</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#accueil" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a><a href="index.html#approche">Mon approche</a><a href="index.html#apropos">À propos</a><a href="index.html#accompagnements">Mes accompagnements</a><a href="index.html#consultations">Les consultations</a><a href="index.html#ateliers">Ateliers et interventions</a><a href="index.html#carnet">Carnet de conseils</a><a class="nav-cta" href="reservation.html" aria-current="page">Prendre rendez-vous <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="reservation-page">
+    <div class="reservation-container">
+      <a class="reservation-back" href="index.html"><span aria-hidden="true">←</span> Retour à l’accueil</a>
+      <header class="reservation-heading">
+        <h1>Prendre <em>rendez-vous.</em></h1>
+        <p>Choisissez la consultation qui vous convient, puis sélectionnez un créneau disponible.</p>
+      </header>
+      <p class="booking-disclosure">Les réservations en ligne sont gérées par Cal.com. Le calendrier se charge lorsque vous sélectionnez une consultation. <a href="confidentialite.html#reservation-en-ligne">En savoir plus sur vos données</a>.</p>
+
+      <div class="booking-options">
+        <section class="booking-group booking-cabinet" aria-labelledby="cabinet-title">
+          <h2 id="cabinet-title"><span class="booking-mode-icon" aria-hidden="true">⌂</span> Au cabinet à Gap</h2>
+          <article class="booking-card">
+            <h3>Première consultation</h3>
+            <div class="booking-meta"><span>60 min</span><strong>60 €</strong></div>
+            <a class="button button-primary booking-choice" href="https://cal.com/emidelima/au-cabinet-premiere-consultation-60-min" data-booking="cabinet-premiere" data-title="Au cabinet à Gap · Première consultation" aria-label="Choisir un créneau : Au cabinet à Gap, Première consultation" aria-controls="booking-panel" aria-expanded="false">Choisir un créneau <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="booking-card">
+            <h3>Consultation de suivi</h3>
+            <div class="booking-meta"><span>60 min</span><strong>50 €</strong></div>
+            <a class="button button-primary booking-choice" href="https://cal.com/emidelima/au-cabinet-consultation-de-suivi-60-min" data-booking="cabinet-suivi" data-title="Au cabinet à Gap · Consultation de suivi" aria-label="Choisir un créneau : Au cabinet à Gap, Consultation de suivi" aria-controls="booking-panel" aria-expanded="false">Choisir un créneau <span aria-hidden="true">→</span></a>
+          </article>
+        </section>
+
+        <section class="booking-group booking-visio" aria-labelledby="visio-title">
+          <h2 id="visio-title"><span class="booking-mode-icon" aria-hidden="true">▣</span> En visioconférence</h2>
+          <article class="booking-card">
+            <h3>Première consultation</h3>
+            <div class="booking-meta"><span>60 min</span><strong>60 €</strong></div>
+            <a class="button button-primary booking-choice" href="https://cal.com/emidelima/en-visio-premiere-consultation-60-min" data-booking="visio-premiere" data-title="En visioconférence · Première consultation" aria-label="Choisir un créneau : En visioconférence, Première consultation" aria-controls="booking-panel" aria-expanded="false">Choisir un créneau <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="booking-card">
+            <h3>Consultation de suivi</h3>
+            <div class="booking-meta"><span>60 min</span><strong>50 €</strong></div>
+            <a class="button button-primary booking-choice" href="https://cal.com/emidelima/60-min-consultation-de-suivi-visio" data-booking="visio-suivi" data-title="En visioconférence · Consultation de suivi" aria-label="Choisir un créneau : En visioconférence, Consultation de suivi" aria-controls="booking-panel" aria-expanded="false">Choisir un créneau <span aria-hidden="true">→</span></a>
+          </article>
+        </section>
+      </div>
+
+      <section id="booking-panel" class="booking-panel" hidden aria-labelledby="booking-title">
+        <h2 id="booking-title" tabindex="-1">Choisissez une date et un horaire</h2>
+        <p id="booking-selection" class="booking-selection"></p>
+        <p id="booking-status" class="booking-status" role="status"></p>
+        <div id="booking-calendars" class="booking-calendars"></div>
+        <p class="booking-fallback">Le calendrier ne s’affiche pas ? <a id="booking-direct-link" href="https://cal.com/emidelima" target="_blank" rel="noopener noreferrer">Ouvrir cette consultation sur Cal.com <span aria-hidden="true">↗</span></a>.</p>
+      </section>
+
+      <div class="booking-help">
+        <p><strong>Après réservation,</strong> vous recevrez un e-mail de confirmation.</p>
+        <p>Merci de ne pas transmettre de données médicales dans le formulaire de réservation.</p>
+        <p>Une question ou besoin d’aide ? <a href="index.html#rendez-vous">Contactez-moi</a> ou <a href="mailto:contact@emi-nutrition.fr">écrivez-moi par e-mail</a>.</p>
+        <p><a href="https://cal.com/emidelima">Voir les quatre consultations sur Cal.com <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><a class="brand" href="index.html#accueil" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a><p>Prendre soin de soi, avec douceur.</p><div><a href="reservation.html">Prendre rendez-vous</a><a href="index.html#rendez-vous">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div><small class="copyright">© 2026 Émilie De Lima · Tous droits réservés</small></footer>
+  <script src="script.js"></script>
+  <script src="reservation.js"></script>
+</body>
+</html>
