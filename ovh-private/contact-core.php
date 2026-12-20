@@ -9,11 +9,11 @@ const CONTACT_TOPICS = [
     'autre_admin' => 'Autre demande administrative',
 ];
 
-/** No free-text message or attachments are accepted. */
+/** Optional administrative message only; no attachments. */
 function contact_validate(array $data): ?array
 {
     $keys = ['name', 'email', 'phone', 'topic', 'website', 'ack'];
-    if (count($data) !== count($keys) || array_diff(array_keys($data), $keys)) {
+    if (array_diff($keys, array_keys($data)) || array_diff(array_keys($data), [...$keys, 'message'])) {
         return null;
     }
     foreach (['name', 'email', 'phone', 'topic', 'website'] as $key) {
@@ -28,6 +28,16 @@ function contact_validate(array $data): ?array
     $email = trim($data['email']);
     $phone = trim($data['phone']);
     $topic = $data['topic'];
+    // Keep old clients working during deployment; reject unexpected types.
+    $message = array_key_exists('message', $data) ? $data['message'] : '';
+    if (!is_string($message)) {
+        return null;
+    }
+    $message = str_replace(["\r\n", "\r"], "\n", $message);
+    if (!preg_match('/\A[^\x00-\x08\x0B-\x1F\x7F]{0,1000}\z/u', $message)) {
+        return null;
+    }
+    $message = trim($message);
     if (!$name || strlen($name) > 400 ||
         !preg_match("/\A[\p{L}\p{M}][\p{L}\p{M} .'’\x{2010}-\x{2011}-]{0,99}\z/u", $name) ||
         strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL) ||
@@ -38,12 +48,12 @@ function contact_validate(array $data): ?array
         return null;
     }
     return ['name' => $name, 'email' => $email, 'phone' => $phone,
-        'topic' => CONTACT_TOPICS[$topic], 'ack' => $data['ack']];
+        'topic' => CONTACT_TOPICS[$topic], 'message' => $message, 'ack' => $data['ack']];
 }
 
 /**
  * Stores only keyed hashes and timestamps. One locked file per installation.
- * No raw address/name/phone/topic and no request bodies.
+ * No raw address/name/phone/topic/message and no request bodies.
  * Returns false for a rate limit; throws if private storage is not usable.
  */
 function contact_rate_limit(string $file, string $secret, string $ip, string $email, ?int $now = null): bool
@@ -156,7 +166,8 @@ function contact_send(array $cfg, array $data, ?callable $factory = null): bool
         . "Nom : " . $data['name'] . "\n"
         . "E-mail : " . $data['email'] . "\n"
         . "Téléphone : " . ($data['phone'] ?: 'Non renseigné') . "\n"
-        . "Objet : " . $data['topic'] . "\n";
+        . "Objet : " . $data['topic'] . "\n\n"
+        . "Message :\n" . ($data['message'] !== '' ? $data['message'] : 'Non renseigné') . "\n";
     if (!$mail->send()) {
         throw new RuntimeException('smtp_rejected');
     }

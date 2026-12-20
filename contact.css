@@ -7,6 +7,8 @@
 .contact-online select{font:16px/1.5 var(--sans);background:var(--pale);color:var(--ink);border:1px solid var(--field-border);padding:12px;margin:0 0 16px;max-width:100%;width:100%;min-height:48px}
 .contact-online select:focus-visible,.contact-online a:focus-visible,.contact-online button:focus-visible{outline:2px solid var(--purple-deep);outline-offset:3px}
 .contact-online input{width:100%}
+.contact-online textarea{width:100%;min-height:135px;font:16px/1.5 var(--sans);resize:vertical}
+.contact-online .contact-message-help{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 8px}
 .contact-online .contact-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:14px 0 20px;cursor:pointer}
 .contact-online .contact-check input{flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:var(--purple-deep)}
 .contact-online .contact-required{font-size:14px;color:var(--muted);margin:0 0 12px}

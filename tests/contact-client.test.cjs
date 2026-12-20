@@ -15,7 +15,7 @@ function setup(origin, responses) {
   };
   const button = { disabled: false };
   const ack = { disabled: false, label: { hidden: false }, closest() { return this.label; } };
-  const values = new Map([['name','Émilie Test'],['email','test@example.invalid'],['phone',''],['topic','ateliers'],['website',''],['ack','1']]);
+  const values = new Map([['name','Émilie Test'],['email','test@example.invalid'],['phone',''],['topic','ateliers'],['message','  Quels sont les tarifs ?\nMerci !  '],['website',''],['ack','1']]);
   const form = {
     elements: { namedItem: () => ack },
     querySelector: () => button,
@@ -65,8 +65,9 @@ function setup(origin, responses) {
   assert.equal(successful.calls[1].opts.method,'POST');
   assert.equal(successful.calls[1].url,'https://www.emi-nutrition.fr/api/contact.php');
   const body = JSON.parse(successful.calls[1].opts.body);
-  assert.deepEqual(Object.keys(body),['name','email','phone','topic','website','ack']);
+  assert.deepEqual(Object.keys(body),['name','email','phone','topic','message','website','ack']);
   assert.equal(body.ack,true);
+  assert.equal(body.message,'Quels sont les tarifs ?\nMerci !');
   assert.equal(successful.controls['contact-success'].hidden,false);
   assert.equal(successful.form.didReset,true);
 

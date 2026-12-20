@@ -44,6 +44,7 @@
       email: String(values.get('email') || '').trim(),
       phone: String(values.get('phone') || '').trim(),
       topic: String(values.get('topic') || ''),
+      message: String(values.get('message') || '').trim(),
       website: String(values.get('website') || ''),
       ack: values.get('ack') === '1'
     };
@@ -71,7 +72,7 @@
         success.focus();
       } else {
         const errors = {
-          invalid: 'Vérifiez votre nom, votre e-mail, votre téléphone éventuel et l’objet sélectionné.',
+          invalid: 'Vérifiez vos coordonnées, l’objet sélectionné et votre message (1 000 caractères maximum).',
           rate_limited: 'Trop de tentatives. Veuillez attendre avant de réessayer.',
           unavailable,
           send_failed: 'L’envoi n’a pas pu être confirmé. Vérifiez auprès d’Émilie avant de renvoyer votre demande.'

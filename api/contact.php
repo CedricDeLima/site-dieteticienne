@@ -149,11 +149,11 @@ $contentType = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]))
 if ($contentType !== 'application/json') {
     contact_response(415, 'invalid');
 }
-if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 4096) {
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 8192) {
     contact_response(413, 'invalid');
 }
-$body = file_get_contents('php://input', false, null, 0, 4097);
-if ($body === false || strlen($body) > 4096) {
+$body = file_get_contents('php://input', false, null, 0, 8193);
+if ($body === false || strlen($body) > 8192) {
     contact_response(413, 'invalid');
 }
 try {

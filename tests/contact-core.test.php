@@ -8,7 +8,7 @@ function check(bool $condition, string $test): void
     echo 'OK : ' . $test . PHP_EOL;
 }
 $valid = ['name'=>'Émilie Test', 'email'=>'test@example.invalid', 'phone'=>'+33 6 00 00 00 00',
-    'topic'=>'ateliers', 'website'=>'', 'ack'=>true];
+    'topic'=>'ateliers', 'message'=>"  Quels sont les tarifs ?\r\nMerci !  ", 'website'=>'', 'ack'=>true];
 $data = contact_validate($valid);
 check($data !== null, 'Demande valide (accents et téléphone)');
 foreach ([
@@ -20,11 +20,19 @@ foreach ([
     ['ack'=>'true'],
     ['phone'=>'contact par SMS'],
     ['name'=>str_repeat('a',101)],
-    ['message'=>'champ non prévu']
+    ['attachment'=>'champ non prévu'],
+    ['message'=>str_repeat('é',1001)],
+    ['message'=>['texte']],
+    ['message'=>null],
+    ['message'=>"Test\0interdit"]
 ] as $change) {
     check(contact_validate(array_replace($valid,$change)) === null, 'Champ invalide rejeté : '.array_key_first($change));
 }
-check(contact_validate(array_replace($valid,['phone'=>'','ack'=>false])) !== null, 'Champs facultatifs vides');
+check(contact_validate(array_replace($valid,['phone'=>'','message'=>'','ack'=>false])) !== null, 'Champs facultatifs vides');
+check($data['message'] === "Quels sont les tarifs ?\nMerci !", 'Message multiligne normalisé');
+check(contact_validate(array_replace($valid,['message'=>str_repeat('é',1000)])) !== null, 'Limite de 1 000 caractères accentués');
+$oldClient = $valid; unset($oldClient['message']);
+check(contact_validate($oldClient)['message'] === '', 'Ancien client sans champ message accepté');
 
 $file = tempnam(sys_get_temp_dir(), 'emi-test-');
 try {
@@ -55,7 +63,8 @@ $factory = function () use (&$messages) {
 check(contact_send($cfg, $data, $factory), 'Demande et accusé acceptés (simulateur)');
 check(count($messages)===2 && $messages[0]->recipients===['contact@emi-nutrition.fr']
     && $messages[0]->replyTo===['test@example.invalid'], 'Destinataire et Reply-To corrects');
-check(!str_contains($messages[1]->Body, 'Émilie Test') &&
+check(str_contains($messages[0]->Body, $data['message']), 'Message transmis au destinataire');
+check(!str_contains($messages[1]->Body, $data['message']) && !str_contains($messages[1]->Body, 'Émilie Test') &&
     !str_contains($messages[1]->Body, '+33 6') && !str_contains($messages[1]->Body, 'ateliers'), 'Accusé neutre');
 $messages=[]; check(!contact_send($cfg,array_replace($data,['ack'=>false]),$factory) && count($messages)===1,'Pas d’accusé sans demande');
 $counter=0;
