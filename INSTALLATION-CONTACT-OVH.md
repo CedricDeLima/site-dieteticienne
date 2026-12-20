@@ -120,6 +120,40 @@ Après validation du périmètre, activer `'enabled' => true` dans le fichier pr
 
 Cela confirme la présence des dépendances et la validité formelle de la configuration, pas les identifiants SMTP.
 
+### Si le formulaire reste désactivé après `enabled => true`
+
+Le HTTP 503 est volontaire : activer le booléen ne suffit pas si un autre prérequis manque. Ne désactivez pas les contrôles de sécurité et ne déplacez jamais les secrets sous `www`.
+
+1. Vérifier que la dernière version de `api/contact.php` (avec la fonction `contact_not_ready`) est bien transférée vers `www/api/contact.php`. Laisser `config.php` et les autres fichiers privés à leur emplacement.
+2. Dans le [Manager OVHcloud](https://www.ovh.com/manager/), ouvrir Web Cloud → Hébergements web → hébergement concerné → **Logs**, puis choisir les erreurs HTTP/PHP. Selon l'interface, consulter les logs historiques d'erreurs. Voir [le guide OVH sur les logs](https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/enable-ldp-web-hosting).
+3. Avec les logs ouverts, visiter `https://www.emi-nutrition.fr/api/contact.php?diagnostic=1` et chercher une ligne `Emi contact diagnostic:`. La réponse publique reste générique ; le diagnostic n'envoie aucun e-mail et n'inscrit aucune valeur confidentielle dans son message.
+4. Corriger le prérequis signalé, puis tester de nouveau.
+
+| Code dans les journaux | Vérification |
+| --- | --- |
+| `PRIVATE_DIRECTORY_MISSING_OR_INACCESSIBLE` | Dossier nommé exactement `emi-contact-private`, frère de `www`, visible par PHP. Vérifier aussi la racine Multisite et le chemin calculé par le script. |
+| `DOCUMENT_ROOT_UNRESOLVED` / `PRIVATE_DIRECTORY_IN_WEB_ROOT` | Vérifier les racines web avec OVH ; ne pas retirer la protection. |
+| `CONFIG_FILE_MISSING_OR_INACCESSIBLE` | Copier/renommer le modèle en `config.php` dans le dossier privé. Vérifier les droits de lecture du processus PHP. |
+| `CONTACT_CORE_MISSING_OR_INACCESSIBLE` | Transférer `contact-core.php` dans le dossier privé. |
+| `COMPOSER_AUTOLOAD_MISSING_OR_INACCESSIBLE` | Exécuter Composer localement et transférer le dossier `vendor` entier, y compris `vendor/autoload.php`. |
+| `CONFIG_DISABLED` / `CONFIG_NOT_ARRAY` | Le vrai fichier privé doit retourner son tableau de configuration avec `'enabled' => true` (booléen sans guillemets). |
+| `CONFIG_PHP_ERROR` | Vérifier la syntaxe locale avec `php -l config.php`, notamment l'échappement des apostrophes/antislashs dans le mot de passe. |
+| `CONFIG_RATE_SECRET` | Générer une vraie clé de 64 caractères hexadécimaux, avec la commande de la partie 4. Ne jamais la communiquer. |
+| `CONFIG_SMTP_PASSWORD_MISSING` / `CONFIG_SMTP_USERNAME` | Compléter les identifiants de la boîte SMTP (adresse complète du domaine) dans le fichier privé. Le test ne vérifie pas le mot de passe contre le serveur SMTP. |
+| `CONFIG_SMTP_HOST_PORT` | Hôte `smtp.mail.ovh.net` et port numérique `465` sans guillemets. |
+| `CONFIG_RECIPIENT` | Destinataire `contact@emi-nutrition.fr`. |
+| `CONFIG_ACK_ENABLED` | Booléen `true` ou `false` sans guillemets. |
+| `CONFIG_ORIGINS` / `CONFIG_ORIGIN_NOT_ALLOWED` / `HTTPS_OR_DOMAIN_INVALID` | Vérifier HTTPS et les adresses exactes dans la configuration. |
+| `PRIVATE_DIRECTORY_NOT_WRITABLE` | Vérifier avec OVH les droits d'écriture du processus PHP sur le dossier privé (limiteur antispam). Ne pas mettre les droits à 777. |
+| `COMPOSER_AUTOLOAD_PHP_ERROR` / `PHPMAILER_MISSING` | Contrôler que le dossier `vendor` est complet, que ses dépendances et PHP sont compatibles. |
+| `OPENSSL_MISSING` | Activer ou faire vérifier l'extension OpenSSL auprès d'OVH. |
+| `CONTACT_CORE_INVALID` / `CONTACT_CORE_PHP_ERROR` / `CONFIG_INVALID` / `READINESS_CHECK_FAILED` | Vérifier la version, la syntaxe et les journaux PHP. |
+
+Lorsque le contrôle renvoie 200 et `available:true`, recharger le site OVH (Ctrl+F5). Si le formulaire reste désactivé malgré le succès du contrôle, vérifier que les dernières versions de `index.html` et `contact.js` sont présentes et que l'adresse du site est bien HTTPS, sur le domaine officiel. Les tests SMTP interviennent **après** cette étape.
+
+Ne transmettre pour assistance que le code du diagnostic (par exemple `CONFIG_RATE_SECRET`), jamais le contenu de `config.php`, les mots de passe, les clés ou des messages contenant des données personnelles.
+
+
 **Test de bout en bout avec tes propres adresses uniquement**, par exemple un nom fictif « Test Emi Nutrition », une adresse de test que tu contrôles et un objet administratif :
 1. Vérifier l'envoi sur ordinateur et smartphone. Confirmer que le message arrive bien dans la boîte Zimbra, puis que le Reply-To est correct.
 2. Répéter en demandant un accusé de réception et vérifier sa réception dans la boîte de test ; vérifier aussi les courriers indésirables.
