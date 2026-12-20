@@ -11,6 +11,7 @@
   const send = form.querySelector('button[type="submit"]');
   const allowedOrigins = new Set(['https://www.emi-nutrition.fr', 'https://emi-nutrition.fr']);
   const unavailable = 'Le formulaire est momentanément indisponible. Pour une demande administrative, utilisez l’adresse e-mail indiquée. Ne transmettez pas de données de santé.';
+  const preview = 'Le formulaire est désactivé sur cette version de démonstration. Il sera disponible sur emi-nutrition.fr après installation et activation.';
   const endpoint = new URL(form.getAttribute('action'), window.location.href);
   let ready = false;
   let busy = false;
