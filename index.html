@@ -93,8 +93,8 @@
       </div>
       <div class="contact-form-wrap">
         <form class="contact-form contact-online" id="contact-form" method="post" action="api/contact.php" aria-describedby="contact-privacy">
-          <h3>Envoyer une demande administrative</h3>
-          <p class="contact-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true">Le formulaire en ligne est en cours de vérification. Pour une demande administrative, vous pouvez utiliser l’adresse e-mail indiquée.</p>
+          <h3>Envoyer une demande d'information</h3>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true">Le formulaire en ligne est en cours de vérification. Pour une demande d'informations, vous pouvez utiliser l’adresse e-mail indiquée.</p>
           <fieldset id="contact-fields" disabled>
             <p class="contact-required">* Champs obligatoires</p>
             <label for="contact-name">Prénom et nom *</label>
@@ -110,18 +110,18 @@
               <option value="ateliers">Organisation d’ateliers collectifs</option>
               <option value="entreprise">Interventions en entreprise</option>
               <option value="collaboration">Collaboration professionnelle</option>
-              <option value="autre_admin">Autre demande administrative</option>
+              <option value="autre_admin">Autre demande </option>
             </select>
             <div class="contact-trap" hidden aria-hidden="true"><label for="contact-website">Site web (laisser vide)</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="contact-privacy" id="contact-privacy">
-              <strong>Ce formulaire est réservé aux demandes administratives.</strong>
+              <strong>Contactez moi.</strong>
               <p>Merci de ne pas communiquer de données médicales ou de santé. Pour un échange concernant votre suivi, demandez un canal sécurisé à Émilie.</p>
               <p>Les données demandées servent à répondre à votre demande. <a href="confidentialite.html#formulaire-contact">Comment vos données sont traitées</a>.</p>
             </div>
             <label class="contact-check"><input name="ack" type="checkbox" value="1"><span>Je souhaite recevoir un accusé de réception par e-mail (facultatif).</span></label>
             <button class="button button-primary" type="submit">Envoyer ma demande <span aria-hidden="true">→</span></button>
           </fieldset>
-          <noscript><p>Le formulaire nécessite JavaScript. Pour une demande administrative : <a href="mailto:contact@emi-nutrition.fr">contact@emi-nutrition.fr</a>. Ne communiquez pas de données de santé par e-mail ordinaire.</p></noscript>
+          <noscript><p>Le formulaire nécessite JavaScript. Pour une demande d'informations : <a href="mailto:contact@emi-nutrition.fr">contact@emi-nutrition.fr</a>. Ne communiquez pas de données de santé par e-mail ordinaire.</p></noscript>
           <div class="contact-success" id="contact-success" hidden tabindex="-1"><h3>Merci pour votre demande !</h3><p>Votre demande a été acceptée pour envoi. Je vous répondrai dans les meilleurs délais.</p><p id="contact-ack"></p><p>À bientôt, Émilie.</p></div>
         </form>
       </div>
