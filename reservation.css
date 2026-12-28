@@ -28,6 +28,9 @@
 .booking-calendar iframe{max-width:100%}
 .booking-fallback{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
 .reservation-page [hidden]{display:none!important}
+.booking-reimbursement{margin-top:24px;padding:clamp(16px,3vw,24px);background:var(--cream);border:1px solid #d6cadb;border-radius:12px}
+.booking-reimbursement h2{font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--purple-deep);margin:0 0 8px}
+.booking-reimbursement p{font-size:16px;line-height:1.65;color:var(--muted);margin:0}
 .booking-help{max-width:740px;margin:32px auto 0;text-align:center;color:var(--muted);font-size:15px;line-height:1.6}
 .booking-help p{margin:0 0 8px}
 .booking-help strong{color:var(--ink)}
