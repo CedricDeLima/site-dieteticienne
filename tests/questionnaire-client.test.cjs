@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, '../questionnaire.js'), 'utf
 function fakeElement(extra = {}) {
   return {disabled: false, textContent: '', hidden: false, focus() {}, ...extra};
 }
-function createApp(available, postResults = []) {
+function createApp(available, postResults = [], women = false) {
   const handlers = {};
   const inputs = [
     fakeElement({name: 'nom', type: 'text', value: ''}),
@@ -19,10 +19,16 @@ function createApp(available, postResults = []) {
     fakeElement({name: 'q2_1', type: 'radio', value: 'Non', checked: false}),
     fakeElement({name: 'privacy_read', type: 'checkbox', value: 'on', checked: false})
   ];
+  if (women) {
+    inputs[1].name = inputs[2].name = 'situation';
+    inputs[2].dataset = {exclusive: 'true'};
+    inputs[3].name = inputs[4].name = 'diagnostic';
+  }
   inputs.privacy_read = inputs[5];
   const sections = [inputs.slice(0, 3), inputs.slice(3, 5)].map(controls => ({querySelectorAll: () => controls}));
   const form = {
     elements: inputs,
+    dataset: women ? {endpoint: 'api/questionnaire-sante-femme.php'} : {},
     querySelectorAll: selector => selector.startsWith('.questionnaire-section') ? sections : inputs,
     addEventListener: (event, handler) => {handlers[event] = handler;},
     reportValidity: () => true,
@@ -37,7 +43,7 @@ function createApp(available, postResults = []) {
   };
   const sent = [];
   const fetch = async (endpoint, opts) => {
-    assert.equal(endpoint, 'api/questionnaire.php');
+    assert.equal(endpoint, women ? 'api/questionnaire-sante-femme.php' : 'api/questionnaire.php');
     if (opts.method === 'POST') {
       sent.push(JSON.parse(opts.body));
       const reply = postResults.shift();
@@ -75,5 +81,28 @@ function createApp(available, postResults = []) {
   assert.match(app.dom['questionnaire-status'].textContent, /Merci/);
   await app.handlers.submit(event);
   assert.equal(app.sent.length, 2);
-  console.log('Questionnaire client checks passed');
+  const unavailableWomen = createApp(false, [], true);
+  await new Promise(setImmediate);
+  assert.equal(unavailableWomen.dom['questionnaire-send'].disabled, true);
+  await unavailableWomen.handlers.submit(event);
+  assert.equal(unavailableWomen.sent.length, 0);
+  const female = createApp(true, ['send_failed', 'accepted'], true);
+  await new Promise(setImmediate);
+  assert.equal(female.dom['questionnaire-send'].disabled, false);
+  female.inputs[0].value = 'Exemple';
+  female.inputs[1].checked = true;
+  female.inputs[2].checked = true;
+  female.handlers.input({target: female.inputs[2]});
+  assert.equal(female.inputs[1].checked, false);
+  female.inputs[1].checked = true;
+  female.handlers.input({target: female.inputs[1]});
+  assert.equal(female.inputs[2].checked, false);
+  female.inputs[4].checked = female.inputs[5].checked = true;
+  await female.handlers.submit(event);
+  assert.equal(female.inputs[0].value, 'Exemple');
+  assert.deepEqual(female.sent[0], {version: 1, privacy_read: true, answers: {nom: 'Exemple', situation: ['A'], diagnostic: 'Non'}});
+  await female.handlers.submit(event);
+  assert.equal(female.dom['questionnaire-send'].disabled, true);
+  assert.equal(female.inputs[0].value, '');
+  console.log('Questionnaire client checks passed (both profiles)');
 })().catch(err => {console.error(err); process.exitCode = 1;});

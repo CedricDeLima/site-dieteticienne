@@ -67,4 +67,27 @@ if (class_exists(ZipArchive::class) && ZipArchive::isEncryptionMethodSupported(Z
 } else {
     echo "SKIP: AES-256 ZipArchive unavailable\n";
 }
-echo "Questionnaire core checks passed\n";
+// Women's health profile: independent schema, optional medical answers and title.
+$femaleSchema = questionnaire_schema(__DIR__ . '/../questionnaire-private/schema-sante-femme.json');
+$femaleAnswers = [
+    'nom' => 'Exemple', 'prenom' => 'Test', 'date_naissance' => '1980-02-29',
+    'situation' => [], 'situation_autre' => '', 'symptomes' => [], 'symptomes_autres' => '',
+    'diagnostic' => '', 'diagnostic_precision' => '', 'problematiques' => '',
+];
+$femalePayload = ['version' => 1, 'privacy_read' => true, 'answers' => $femaleAnswers];
+$femaleClean = questionnaire_validate($femalePayload, $femaleSchema, '2026-12-28');
+check($femaleClean !== null, 'optional medical answers');
+check(questionnaire_validate($femalePayload, $schema, '2026-12-28') === null, 'female payload refused by first profile');
+check(questionnaire_validate($payload, $femaleSchema, '2026-12-28') === null, 'first payload refused by female profile');
+$femaleCombined = $femalePayload;
+$femaleCombined['answers']['situation'] = ['Cycles menstruels réguliers', 'Contraception hormonale'];
+check(questionnaire_validate($femaleCombined, $femaleSchema, '2026-12-28') !== null, 'compatible choices');
+$femaleCombined['answers']['situation'][] = 'Je préfère ne pas répondre';
+check(questionnaire_validate($femaleCombined, $femaleSchema, '2026-12-28') === null, 'exclusive choice');
+$femaleRows = questionnaire_rows($femaleSchema, $femaleClean);
+check(count($femaleRows) === count($femaleAnswers), 'female export includes all fields');
+check(str_contains(questionnaire_csv($femaleRows), 'Santé féminine'), 'female CSV section');
+check(str_contains(questionnaire_docx($femaleRows, 'Questionnaire de santé féminine'), 'Questionnaire de santé féminine'), 'female DOCX title');
+check(str_contains(questionnaire_docx($rows), 'Questionnaire de première consultation'), 'first DOCX title retained');
+check(!questionnaire_config_valid(require __DIR__ . '/../questionnaire-private/config-sante-femme.example.php'), 'female default disabled');
+echo "Questionnaire core checks passed (both profiles)\n";

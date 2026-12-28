@@ -36,3 +36,13 @@ Pour ouvrir le ZIP, utiliser un logiciel maintenu compatible ZIP AES-256 (par ex
 5. Contrôler le rendu mobile et ordinateur et l'accessibilité clavier. Si l'accès est retiré, remettre `enabled` à false et désactiver l'URL selon les procédures du cabinet. Ne pas communiquer l'URL à des patients avant validation.
 
 Ce commit n'effectue ni activation, ni déploiement, ni envoi d'e-mail.
+
+## Questionnaire complémentaire de santé féminine
+
+La page `questionnaire_sante_femme.html` réutilise le CSS, le JavaScript et le traitement PHP communs. Son point d’entrée est `api/questionnaire-sante-femme.php`. Elle reste indépendante du formulaire de première consultation : elle possède son propre schéma `schema-sante-femme.json`, sa propre configuration `config-sante-femme.php` et son propre fichier de limitation `rate-sante-femme.json`. Le profil est sélectionné côté serveur, jamais via une valeur reçue du visiteur.
+
+- Avant tout usage réel, appliquer **séparément** les prérequis impératifs ci-dessus à la collecte des informations de santé féminine et faire valider sa propre notice de confidentialité. Ne pas considérer l’activation du premier questionnaire comme une autorisation d’activer le second.
+- Installer la nouvelle page, le JavaScript partagé et les deux points d’entrée PHP ensemble (conserver le CSS commun). Dans le dossier privé existant hors racine web, installer la version mise à jour de `questionnaire-core.php` et le nouveau `schema-sante-femme.json`. Conserver les fichiers du premier questionnaire et la configuration en place.
+- Copier `config-sante-femme.example.php` vers `config-sante-femme.php` **dans le dossier privé uniquement**. Renseigner ses propres secrets ZIP et de limitation, différents de ceux du premier questionnaire, ainsi que l'information patient validée pour ce traitement. Les indicateurs `enabled` et `security_validated` restent à false tant que les contrôles ne sont pas terminés.
+- Les questions de santé sont facultatives. La réponse « Je préfère ne pas répondre » est exclusive des autres choix de situation. Les fichiers DOCX et CSV sont réunis dans le ZIP AES-256 avec des noms génériques ; le sujet de l’e-mail et le titre du DOCX distinguent les deux questionnaires, sans nom ni réponse du patient dans les métadonnées du mail.
+- Tester séparément les deux profils avec des données fictives, notamment le refus des données du mauvais formulaire, la disponibilité indépendante, l’ouverture des fichiers, le rendu et les scénarios d’échec. La désactivation du questionnaire féminin s’effectue uniquement via sa configuration.

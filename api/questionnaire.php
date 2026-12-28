@@ -31,6 +31,13 @@ $secure = in_array(strtolower((string) ($_SERVER['HTTPS'] ?? '')), ['on', '1'], 
 $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
 if (!$secure || !in_array($host, ['www.emi-nutrition.fr', 'emi-nutrition.fr'], true)) questionnaire_response(403, 'unavailable');
 $origin = 'https://' . $host;
+// The profile is selected by the local PHP entry point, never by submitted data.
+$women = defined('EMI_QUESTIONNAIRE_SANTE_FEMME') && EMI_QUESTIONNAIRE_SANTE_FEMME === true;
+$configFile = $women ? 'config-sante-femme.php' : 'config.php';
+$schemaFile = $women ? 'schema-sante-femme.json' : 'schema.json';
+$rateFile = $women ? 'rate-sante-femme.json' : 'rate.json';
+$title = $women ? 'Questionnaire de santé féminine' : 'Questionnaire de première consultation';
+$subject = $women ? 'Nouveau questionnaire de santé féminine' : 'Nouveau questionnaire de première consultation';
 
 // Expected layout: HOME/www/api/questionnaire.php and HOME/emi-questionnaire-private/.
 $private = realpath(dirname(__DIR__, 2) . '/emi-questionnaire-private');
@@ -38,18 +45,18 @@ $webRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT'
 if ($private === false || $webRoot === false || !is_dir($private) || !is_writable($private)
     || $private === $webRoot || str_starts_with($private, $webRoot . DIRECTORY_SEPARATOR)) questionnaire_unavailable();
 try {
-    foreach (['config.php', 'questionnaire-core.php', 'schema.json', 'vendor/autoload.php'] as $relative) {
+    foreach ([$configFile, 'questionnaire-core.php', $schemaFile, 'vendor/autoload.php'] as $relative) {
         $path = realpath($private . '/' . $relative);
         if ($path === false || !str_starts_with($path, $private . DIRECTORY_SEPARATOR) || !is_file($path) || !is_readable($path)) questionnaire_unavailable();
     }
     require_once $private . '/questionnaire-core.php';
-    $cfg = require $private . '/config.php';
+    $cfg = require $private . '/' . $configFile;
     if (!questionnaire_config_valid($cfg) || !in_array($origin, $cfg['origins'], true)
         || !extension_loaded('openssl') || !class_exists(ZipArchive::class)
         || !ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, true)) questionnaire_unavailable();
     require_once $private . '/vendor/autoload.php';
     if (!class_exists(\PHPMailer\PHPMailer\PHPMailer::class)) questionnaire_unavailable();
-    $schema = questionnaire_schema($private . '/schema.json');
+    $schema = questionnaire_schema($private . '/' . $schemaFile);
 } catch (Throwable) { questionnaire_unavailable(); }
 
 if ($method === 'GET') questionnaire_response(200, 'ready', ['available' => true, 'privacy_notice' => $cfg['privacy_notice']]);
@@ -65,15 +72,15 @@ try {
     if ($answers === null) questionnaire_response(422, 'invalid');
 } catch (Throwable) { questionnaire_response(422, 'invalid'); }
 try {
-    if (!questionnaire_rate_limit($private . '/rate.json', $cfg['rate_secret'], (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'))) {
+    if (!questionnaire_rate_limit($private . '/' . $rateFile, $cfg['rate_secret'], (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown'))) {
         header('Retry-After: 900');
         questionnaire_response(429, 'rate_limited');
     }
 } catch (Throwable) { questionnaire_unavailable(); }
 try {
     $rows = questionnaire_rows($schema, $answers);
-    $archive = questionnaire_archive($private, $rows, $cfg['archive_password']);
-    questionnaire_send($cfg, $archive);
+    $archive = questionnaire_archive($private, $rows, $cfg['archive_password'], $title);
+    questionnaire_send($cfg, $archive, $subject);
 } catch (Throwable) {
     // Do not expose or log errors that could contain confidential data or paths.
     questionnaire_response(502, 'send_failed');

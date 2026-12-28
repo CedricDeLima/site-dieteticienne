@@ -58,6 +58,7 @@ function questionnaire_validate(array $payload, array $schema, ?string $today = 
                 if (!is_string($item) || !in_array($item, $field['options'], true)) return null;
             }
             if (count(array_unique($value)) !== count($value) || ($field['required'] && !$value)) return null;
+            if (isset($field['exclusive_option']) && count($value) > 1 && in_array($field['exclusive_option'], $value, true)) return null;
             // Put multiple choices in the original order.
             $clean[$id] = array_values(array_intersect($field['options'], $value));
             continue;
@@ -178,9 +179,9 @@ function questionnaire_paragraph(string $text, string $style = ''): string
     return '<w:p>' . $properties . '<w:r>' . implode('<w:br/>', $parts) . '</w:r></w:p>';
 }
 
-function questionnaire_docx(array $rows): string
+function questionnaire_docx(array $rows, string $title = 'Questionnaire de première consultation'): string
 {
-    $body = questionnaire_paragraph('Questionnaire de première consultation', 'Title');
+    $body = questionnaire_paragraph($title, 'Title');
     $last = '';
     foreach ($rows as [$section, $id, $question, $answer]) {
         if ($last !== $section) {
@@ -204,7 +205,7 @@ function questionnaire_docx(array $rows): string
 }
 
 /** Only an AES-256-encrypted ZIP reaches disk, in the private directory, then is removed. */
-function questionnaire_archive(string $private, array $rows, string $password): string
+function questionnaire_archive(string $private, array $rows, string $password, string $title = 'Questionnaire de première consultation'): string
 {
     if (!ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, true)) throw new RuntimeException('encryption');
     $mask = umask(0077);
@@ -216,7 +217,7 @@ function questionnaire_archive(string $private, array $rows, string $password): 
     try {
         if ($zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) throw new RuntimeException('archive_open');
         $opened = true;
-        foreach (['questionnaire.docx' => questionnaire_docx($rows), 'questionnaire.csv' => questionnaire_csv($rows)] as $name => $content) {
+        foreach (['questionnaire.docx' => questionnaire_docx($rows, $title), 'questionnaire.csv' => questionnaire_csv($rows)] as $name => $content) {
             if (!$zip->addFromString($name, $content) || !$zip->setEncryptionName($name, ZipArchive::EM_AES_256, $password)) {
                 // Do not close/commit a partially unencrypted archive.
                 $zip->unchangeAll();
@@ -234,7 +235,7 @@ function questionnaire_archive(string $private, array $rows, string $password): 
     }
 }
 
-function questionnaire_send(array $cfg, string $archive): void
+function questionnaire_send(array $cfg, string $archive, string $subject = 'Nouveau questionnaire de première consultation'): void
 {
     $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
     $mail->isSMTP();
@@ -251,7 +252,7 @@ function questionnaire_send(array $cfg, string $archive): void
     $mail->setFrom($cfg['smtp_username'], 'Emi Nutrition');
     $mail->addAddress(QUESTIONNAIRE_RECIPIENT);
     $mail->isHTML(false);
-    $mail->Subject = 'Nouveau questionnaire de première consultation';
+    $mail->Subject = $subject;
     $mail->Body = "Un questionnaire a été transmis. Les deux fichiers sont dans l’archive chiffrée jointe.\nLe mot de passe n’est pas communiqué dans ce message.";
     $mail->addStringAttachment($archive, 'questionnaire-' . bin2hex(random_bytes(6)) . '.zip', 'base64', 'application/zip');
     if (!$mail->send()) throw new RuntimeException('smtp');

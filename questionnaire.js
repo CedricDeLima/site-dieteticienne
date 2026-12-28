@@ -10,7 +10,9 @@
   const progress = document.getElementById('questionnaire-progress');
   const progressText = document.getElementById('questionnaire-progress-text');
   const sections = [...form.querySelectorAll('.questionnaire-section:not(.questionnaire-thanks)')];
-  const endpoint = 'api/questionnaire.php';
+  // Only the two local questionnaire endpoints are supported.
+  const endpoint = form.dataset?.endpoint === 'api/questionnaire-sante-femme.php'
+    ? 'api/questionnaire-sante-femme.php' : 'api/questionnaire.php';
   let ready = false;
   let sending = false;
   let completed = false;
@@ -49,7 +51,18 @@
     }
   }
 
-  form.addEventListener('input', progressUpdate);
+  form.addEventListener('input', event => {
+    const changed = event?.target;
+    if (changed?.type === 'checkbox' && changed.checked) {
+      for (const control of form.elements) {
+        if (control !== changed && control.type === 'checkbox' && control.name === changed.name &&
+            (changed.dataset?.exclusive === 'true' || control.dataset?.exclusive === 'true')) {
+          control.checked = false;
+        }
+      }
+    }
+    progressUpdate();
+  });
   form.addEventListener('click', event => {
     const button = event.target.closest('button[data-clear]');
     if (!button || sending || completed) return;

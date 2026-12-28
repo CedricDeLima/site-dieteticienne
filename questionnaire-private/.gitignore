@@ -3,3 +3,5 @@
 /rate.json
 /questionnaire-*
 !/questionnaire-core.php
+/config-sante-femme.php
+/rate-sante-femme.json

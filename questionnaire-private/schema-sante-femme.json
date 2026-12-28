@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "title": "Identification",
+      "fields": [
+        {
+          "id": "nom",
+          "label": "Nom",
+          "type": "text",
+          "required": true,
+          "maxlength": 100
+        },
+        {
+          "id": "prenom",
+          "label": "Prénom",
+          "type": "text",
+          "required": true,
+          "maxlength": 100
+        },
+        {
+          "id": "date_naissance",
+          "label": "Date de naissance",
+          "type": "date",
+          "required": true
+        }
+      ]
+    },
+    {
+      "title": "Santé féminine",
+      "fields": [
+        {
+          "id": "situation",
+          "label": "Quelle est votre situation actuelle ?",
+          "number": "1",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Cycles menstruels réguliers",
+            "Cycles irréguliers",
+            "Périménopause",
+            "Ménopause",
+            "Post-ménopause",
+            "Contraception hormonale",
+            "Autre situation",
+            "Je préfère ne pas répondre"
+          ],
+          "exclusive_option": "Je préfère ne pas répondre"
+        },
+        {
+          "id": "situation_autre",
+          "label": "Autre situation : précisez (si vous le souhaitez)",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "symptomes",
+          "label": "Avez-vous constaté des changements ou des symptômes particuliers ces dernières années ?",
+          "number": "2",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Prise de poids ou modification de la silhouette",
+            "Fatigue",
+            "Troubles du sommeil",
+            "Bouffées de chaleur ou sueurs nocturnes",
+            "Modifications de l'humeur",
+            "Modifications de l'appétit",
+            "Autres :"
+          ]
+        },
+        {
+          "id": "symptomes_autres",
+          "label": "Autres : précisez (si vous le souhaitez)",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "diagnostic",
+          "label": "Avez-vous un diagnostic de SOPK, d'endométriose ou un autre problème de santé gynécologique ?",
+          "number": "3",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non"
+          ]
+        },
+        {
+          "id": "diagnostic_precision",
+          "label": "Si oui, lequel ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "problematiques",
+          "label": "Y a-t-il des problématiques liées à votre santé féminine que vous aimeriez aborder ensemble ?",
+          "number": "4",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#f7f4f8">
+  <title>Questionnaire santé féminine — Émilie De Lima</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="questionnaire.css">
+  <script src="questionnaire.js?v=sante-femme-1" defer></script>
+</head>
+<body>
+  <header class="site-header questionnaire-header">
+    <a class="brand" href="index.html" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a>
+  </header>
+  <main class="questionnaire-page">
+    <div class="questionnaire-container">
+      <header class="questionnaire-heading">
+        <p class="section-kicker">SANTÉ FÉMININE</p>
+        <h1>Questionnaire de <em>santé féminine.</em></h1>
+        <p>Ce questionnaire me permettra de mieux comprendre certains changements physiologiques pouvant influencer votre bien-être et vos habitudes alimentaires.</p>
+        <p>Répondez uniquement aux questions avec lesquelles vous êtes à l’aise. Les questions de santé sont facultatives.</p>
+      </header>
+      <section class="questionnaire-notice" aria-labelledby="questionnaire-privacy-title">
+        <h2 id="questionnaire-privacy-title">Confidentialité des réponses</h2>
+        <p>Les réponses, qui peuvent contenir des données de santé, sont destinées à Émilie De Lima pour préparer votre consultation. Elles sont transmises par HTTPS puis envoyées sous forme de fichiers chiffrés à sa messagerie professionnelle, après validation du dispositif. Elles ne sont pas enregistrées dans le navigateur par ce site. Les champs obligatoires sont signalés ; les autres restent facultatifs.</p>
+        <p id="questionnaire-privacy-extra" hidden></p>
+        <p>Pour toute question sur vos données ou pour répondre directement en consultation, contactez le cabinet sans joindre d'information médicale par e-mail ordinaire.</p>
+        <p id="questionnaire-availability" role="status" aria-live="polite">Vérification de la disponibilité du formulaire…</p>
+        <noscript><p>JavaScript est nécessaire à l’envoi sécurisé. Le questionnaire ne peut pas être envoyé avec JavaScript désactivé.</p></noscript>
+      </section>
+      <div class="questionnaire-progress" hidden>
+        <label for="questionnaire-progress">Progression des rubriques</label>
+        <progress id="questionnaire-progress" max="2" value="0">0 / 2</progress>
+        <span id="questionnaire-progress-text">0 rubrique entamée sur 2</span>
+      </div>
+      <form id="questionnaire-form" method="post" autocomplete="off" data-endpoint="api/questionnaire-sante-femme.php">
+        <fieldset id="questionnaire-fields" disabled>
+          <legend class="questionnaire-sr-only">Questionnaire</legend>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-1">
+          <h2 id="questionnaire-section-1">Identification</h2>
+          <div class="questionnaire-question"><label for="nom">Nom <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="100" required>
+          </div>
+          <div class="questionnaire-question"><label for="prenom">Prénom <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="100" required>
+          </div>
+          <div class="questionnaire-question"><label for="date_naissance">Date de naissance <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="date_naissance" name="date_naissance" type="date" autocomplete="bday" min="1900-01-01" required>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-2">
+          <h2 id="questionnaire-section-2">Santé féminine</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Quelle est votre situation actuelle ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Cycles menstruels réguliers"> <span>Cycles menstruels réguliers</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Cycles irréguliers"> <span>Cycles irréguliers</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Périménopause"> <span>Périménopause</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Ménopause"> <span>Ménopause</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Post-ménopause"> <span>Post-ménopause</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Contraception hormonale"> <span>Contraception hormonale</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Autre situation"> <span>Autre situation</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="situation" value="Je préfère ne pas répondre" data-exclusive="true"> <span>Je préfère ne pas répondre</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="situation_autre">Autre situation : précisez (si vous le souhaitez)</label>
+            <textarea id="situation_autre" name="situation_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>2. Avez-vous constaté des changements ou des symptômes particuliers ces dernières années ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Prise de poids ou modification de la silhouette"> <span>Prise de poids ou modification de la silhouette</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Fatigue"> <span>Fatigue</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Troubles du sommeil"> <span>Troubles du sommeil</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Bouffées de chaleur ou sueurs nocturnes"> <span>Bouffées de chaleur ou sueurs nocturnes</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Modifications de l&#x27;humeur"> <span>Modifications de l&#x27;humeur</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Modifications de l&#x27;appétit"> <span>Modifications de l&#x27;appétit</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="symptomes" value="Autres :"> <span>Autres :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="symptomes_autres">Autres : précisez (si vous le souhaitez)</label>
+            <textarea id="symptomes_autres" name="symptomes_autres" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Avez-vous un diagnostic de SOPK, d&#x27;endométriose ou un autre problème de santé gynécologique ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="diagnostic" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="diagnostic" value="Non"> <span>Non</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="diagnostic" aria-label="Effacer le choix concernant le diagnostic">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="diagnostic_precision">Si oui, lequel ?</label>
+            <textarea id="diagnostic_precision" name="diagnostic_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="problematiques">4. Y a-t-il des problématiques liées à votre santé féminine que vous aimeriez aborder ensemble ?</label>
+            <textarea id="problematiques" name="problematiques" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section questionnaire-thanks">
+          <p>Merci d’avoir pris le temps de répondre à ces questions.</p>
+        </section>
+          <div class="questionnaire-submit">
+            <label class="questionnaire-choice"><input type="checkbox" name="privacy_read" required> <span>J’ai pris connaissance des informations relatives au traitement de mes réponses (obligatoire).</span></label>
+            <button class="button button-primary" type="submit" id="questionnaire-send" disabled>Envoyer mon questionnaire <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+        <p id="questionnaire-status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </div>
+  </main>
+  <footer class="footer questionnaire-footer"><p>Émilie De Lima · Diététicienne-nutritionniste</p><a href="confidentialite.html">Confidentialité du site</a></footer>
+</body>
+</html>
