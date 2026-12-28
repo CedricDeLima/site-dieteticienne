@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#f7f4f8">
+  <title>Questionnaire première consultation — Émilie De Lima</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="questionnaire.css">
+  <script src="questionnaire.js" defer></script>
+</head>
+<body>
+  <header class="site-header questionnaire-header">
+    <a class="brand" href="index.html" aria-label="Émilie De Lima, accueil"><img class="brand-mark" src="assets/emilie-de-lima.jpeg" alt=""><span>Émilie De Lima<small>Diététicienne-nutritionniste</small></span></a>
+  </header>
+  <main class="questionnaire-page">
+    <div class="questionnaire-container">
+      <header class="questionnaire-heading">
+        <p class="section-kicker">PREMIÈRE CONSULTATION</p>
+        <h1>Questionnaire de <em>première consultation.</em></h1>
+        <h2>Bienvenue !</h2>
+        <p>Avant notre première rencontre, je vous propose de prendre quelques minutes pour répondre à ce questionnaire.</p>
+        <p>Il me permettra de mieux connaître votre quotidien, votre histoire, vos habitudes alimentaires et vos attentes. Vos réponses m&#x27;aideront à préparer notre première consultation afin que nous puissions consacrer ce temps à ce qui compte vraiment pour vous.</p>
+        <p>Il n&#x27;y a pas de bonne ou de mauvaise réponse : je souhaite simplement comprendre votre réalité, sans jugement.</p>
+        <p>Comptez environ 10 à 15 minutes pour le compléter. Certaines questions peuvent être laissées sans réponse si vous ne souhaitez pas y répondre.</p>
+        <p>Prenez votre temps, et à bientôt !</p>
+      </header>
+      <section class="questionnaire-notice" aria-labelledby="questionnaire-privacy-title">
+        <h2 id="questionnaire-privacy-title">Confidentialité des réponses</h2>
+        <p>Les réponses, qui peuvent contenir des données de santé, sont destinées à Émilie De Lima pour préparer votre consultation. Elles sont transmises par HTTPS puis envoyées sous forme de fichiers chiffrés à sa messagerie professionnelle, après validation du dispositif. Elles ne sont pas enregistrées dans le navigateur par ce site. Les champs obligatoires sont signalés ; les autres restent facultatifs.</p>
+        <p id="questionnaire-privacy-extra" hidden></p>
+        <p>Pour toute question sur vos données ou pour répondre directement en consultation, contactez le cabinet sans joindre d'information médicale par e-mail ordinaire.</p>
+        <p id="questionnaire-availability" role="status" aria-live="polite">Vérification de la disponibilité du formulaire…</p>
+        <noscript><p>JavaScript est nécessaire à l’envoi sécurisé. Le questionnaire ne peut pas être envoyé avec JavaScript désactivé.</p></noscript>
+      </section>
+      <div class="questionnaire-progress" hidden>
+        <label for="questionnaire-progress">Progression des rubriques</label>
+        <progress id="questionnaire-progress" max="10" value="0">0 / 10</progress>
+        <span id="questionnaire-progress-text">0 rubrique entamée sur 10</span>
+      </div>
+      <form id="questionnaire-form" method="post" autocomplete="off">
+        <fieldset id="questionnaire-fields" disabled>
+          <legend class="questionnaire-sr-only">Questionnaire</legend>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-1">
+          <h2 id="questionnaire-section-1">1. Faisons connaissance !</h2>
+          <div class="questionnaire-question"><label for="nom">1. Nom <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="100" required>
+          </div>
+          <div class="questionnaire-question"><label for="prenom">Prénom <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="100" required>
+          </div>
+          <div class="questionnaire-question"><label for="date_naissance">Date de naissance <span class="questionnaire-required">(obligatoire)</span></label>
+            <input id="date_naissance" name="date_naissance" type="date" min="1900-01-01" autocomplete="bday" required>
+          </div>
+          <div class="questionnaire-question"><label for="q1_2">2. Quelle est votre situation professionnelle actuelle (en activité, sans emploi, en étude,..) ?</label>
+            <textarea id="q1_2" name="q1_2" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q1_3">3. Avez-vous des contraintes particulières dans votre quotidien ? (Horaires de travail décalés ou travail de nuit, déplacements professionnels, contraintes familiales...)</label>
+            <textarea id="q1_3" name="q1_3" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q1_4">4. Qu&#x27;est-ce qui vous amène à consulter aujourd&#x27;hui ? <span class="questionnaire-required">(obligatoire)</span></label>
+            <textarea id="q1_4" name="q1_4" rows="3" maxlength="1500" required></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>5. Quels sont vos objectifs ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Améliorer mon alimentation"> <span>Améliorer mon alimentation</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Perdre du poids"> <span>Perdre du poids</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Stabiliser mon poids"> <span>Stabiliser mon poids</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Retrouver de l&#x27;énergie et de la vitalité"> <span>Retrouver de l&#x27;énergie et de la vitalité</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Mieux vivre la périménopause ou la ménopause"> <span>Mieux vivre la périménopause ou la ménopause</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Améliorer mon confort digestif"> <span>Améliorer mon confort digestif</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Améliorer mes performances physiques"> <span>Améliorer mes performances physiques</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q1_5" value="Autre :"> <span>Autre :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q1_5_autre">Autre : précisez</label>
+            <textarea id="q1_5_autre" name="q1_5_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q1_6">6. Pouvez-vous m&#x27;en dire un peu plus sur ce que vous souhaitez améliorer ? Qu&#x27;est-ce qui est important pour vous ?</label>
+            <textarea id="q1_6" name="q1_6" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-2">
+          <h2 id="questionnaire-section-2">2. Votre santé et vos antécédents</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Avez-vous des problèmes de santé ou des pathologies actuellement ? <span class="questionnaire-required">(obligatoire)</span></legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q2_1" value="Oui" required> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q2_1" value="Non" required> <span>Non</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q2_1_precision">Si oui, lesquels ?</label>
+            <textarea id="q2_1_precision" name="q2_1_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q2_2">2. Avez-vous des antécédents médicaux ou chirurgicaux importants ?</label>
+            <textarea id="q2_2" name="q2_2" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q2_3">3. Prenez-vous actuellement des médicaments ? Si oui, lesquels et à quelle fréquence ?</label>
+            <textarea id="q2_3" name="q2_3" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q2_4">4. Prenez-vous des compléments alimentaires ? Si oui, lesquels ?</label>
+            <textarea id="q2_4" name="q2_4" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q2_5">5. Avez-vous récemment effectué des analyses biologiques ou un bilan sanguin ? Si oui, vous pourrez apporter vos résultats lors de notre rencontre si vous le souhaitez.</label>
+            <textarea id="q2_5" name="q2_5" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q2_6">6. Avez-vous des allergies ou intolérances alimentaires connues ?</label>
+            <textarea id="q2_6" name="q2_6" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-3">
+          <h2 id="questionnaire-section-3">3. Votre digestion et votre confort digestif</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Comment décririez-vous votre transit intestinal ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q3_1" value="Régulier"> <span>Régulier</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q3_1" value="Plutôt lent (constipation)"> <span>Plutôt lent (constipation)</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q3_1" value="Plutôt rapide (diarrhées)"> <span>Plutôt rapide (diarrhées)</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q3_1" value="Alternance constipation / diarrhées"> <span>Alternance constipation / diarrhées</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q3_1" value="Autre :"> <span>Autre :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q3_1_autre">Autre : précisez</label>
+            <textarea id="q3_1_autre" name="q3_1_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>2. Souffrez-vous de ballonnements ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q3_2" value="Jamais ou rarement"> <span>Jamais ou rarement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q3_2" value="Occasionnellement"> <span>Occasionnellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q3_2" value="Plusieurs fois par semaine"> <span>Plusieurs fois par semaine</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q3_2" value="Quotidiennement"> <span>Quotidiennement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q3_2">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q3_3">3. Présentez-vous des douleurs abdominales ou des inconforts digestifs ? Si oui, pouvez-vous préciser ?</label>
+            <textarea id="q3_3" name="q3_3" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>4. Avez-vous des reflux gastriques ou des brûlures d&#x27;estomac ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q3_4" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q3_4" value="Non"> <span>Non</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q3_4" value="Occasionnellement"> <span>Occasionnellement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q3_4">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q3_5">5. Avez-vous remarqué que certains aliments ou certaines situations influencent votre digestion ?</label>
+            <textarea id="q3_5" name="q3_5" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-4">
+          <h2 id="questionnaire-section-4">4. Votre sommeil, votre stress et votre énergie</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Comment qualifieriez-vous la qualité de votre sommeil ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q4_1" value="Très bonne"> <span>Très bonne</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_1" value="Bonne"> <span>Bonne</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_1" value="Moyenne"> <span>Moyenne</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_1" value="Mauvaise"> <span>Mauvaise</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q4_1">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q4_2">2. Combien d&#x27;heures dormez-vous en moyenne sur 24 heures ?</label>
+            <p class="questionnaire-hint" id="q4_2-help">Indiquez une durée en heures.</p>
+            <input id="q4_2" name="q4_2" type="text" autocomplete="off" maxlength="60" aria-describedby="q4_2-help">
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Vous sentez-vous reposé(e) au réveil ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q4_3" value="Oui, généralement"> <span>Oui, généralement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_3" value="Parfois"> <span>Parfois</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_3" value="Rarement"> <span>Rarement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q4_3">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>4. Comment évalueriez-vous votre niveau de stress au quotidien ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q4_4" value="Faible"> <span>Faible</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_4" value="Modéré"> <span>Modéré</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_4" value="Important"> <span>Important</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q4_4" value="Très important"> <span>Très important</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q4_4">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q4_5">5. Ressentez-vous régulièrement de la fatigue ou des baisses d&#x27;énergie ? Si oui, à quels moments de la journée principalement ?</label>
+            <textarea id="q4_5" name="q4_5" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q4_6">6. Avez-vous remarqué un lien entre votre fatigue, votre sommeil, votre stress et votre alimentation ?</label>
+            <textarea id="q4_6" name="q4_6" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-5">
+          <h2 id="questionnaire-section-5">5. Votre activité physique</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Comment décririez-vous votre activité physique au quotidien ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q5_1" value="Plutôt sédentaire"> <span>Plutôt sédentaire</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q5_1" value="Plutôt actif(ve)"> <span>Plutôt actif(ve)</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q5_1" value="Très actif(ve)"> <span>Très actif(ve)</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q5_1">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q5_2">2. Pratiquez-vous une activité sportive ? Si oui, laquelle, à quelle fréquence et pendant combien de temps ?</label>
+            <textarea id="q5_2" name="q5_2" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q5_3">3. Y a-t-il des difficultés ou des contraintes qui limitent votre activité physique ?</label>
+            <textarea id="q5_3" name="q5_3" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-6">
+          <h2 id="questionnaire-section-6">6. Votre rythme alimentaire</h2>
+          <p class="questionnaire-intro">J&#x27;aimerais maintenant mieux comprendre comment s&#x27;organisent vos repas au quotidien.</p>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Prenez-vous habituellement un petit-déjeuner ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q6_1" value="Tous les jours"> <span>Tous les jours</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_1" value="Plusieurs fois par semaine"> <span>Plusieurs fois par semaine</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_1" value="Rarement"> <span>Rarement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_1" value="Jamais"> <span>Jamais</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q6_1">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q6_1_precision">Si oui, que mangez-vous généralement ?</label>
+            <textarea id="q6_1_precision" name="q6_1_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>2. Où et comment se déroule généralement votre déjeuner ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q6_2" value="À domicile"> <span>À domicile</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q6_2" value="Au travail"> <span>Au travail</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q6_2" value="À l&#x27;extérieur"> <span>À l&#x27;extérieur</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q6_2" value="Sur le pouce"> <span>Sur le pouce</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q6_2" value="Cela varie selon les jours"> <span>Cela varie selon les jours</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q6_2_precision">Que mangez-vous généralement ?</label>
+            <textarea id="q6_2_precision" name="q6_2_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Prenez-vous une collation ou un goûter dans l&#x27;après-midi ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q6_3" value="Oui, régulièrement"> <span>Oui, régulièrement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_3" value="Occasionnellement"> <span>Occasionnellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_3" value="Non"> <span>Non</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q6_3">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q6_3_precision">Si oui, que prenez-vous généralement ?</label>
+            <textarea id="q6_3_precision" name="q6_3_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q6_4">4. Où et comment se déroule généralement votre dîner ?</label>
+            <textarea id="q6_4" name="q6_4" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q6_4_precision">Que mangez-vous généralement ?</label>
+            <textarea id="q6_4_precision" name="q6_4_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>5. Avez-vous l&#x27;habitude de grignoter entre les repas ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q6_5" value="Jamais"> <span>Jamais</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_5" value="Occasionnellement"> <span>Occasionnellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_5" value="Régulièrement"> <span>Régulièrement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_5" value="Très souvent"> <span>Très souvent</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q6_5">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q6_5_precision">Si oui, à quels moments et dans quelles circonstances ?</label>
+            <textarea id="q6_5_precision" name="q6_5_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>6. Vous arrive-t-il de sauter des repas ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q6_6" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q6_6" value="Non"> <span>Non</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q6_6">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q6_6_precision">Si oui, pour quelles raisons ?</label>
+            <textarea id="q6_6_precision" name="q6_6_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q6_7">7. Avez-vous parfois l&#x27;impression de manger davantage en fin de journée que pendant le reste de la journée ?</label>
+            <textarea id="q6_7" name="q6_7" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q6_8">8. Vous arrive-t-il de manger sans ressentir réellement la faim, par ennui, stress, fatigue ou émotion ?</label>
+            <textarea id="q6_8" name="q6_8" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-7">
+          <h2 id="questionnaire-section-7">7. Votre rapport à la faim et à la satiété</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Arrivez-vous généralement à identifier vos sensations de faim ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q7_1" value="Oui, facilement"> <span>Oui, facilement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_1" value="Plus ou moins"> <span>Plus ou moins</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_1" value="Difficilement"> <span>Difficilement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q7_1">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>2. Arrivez-vous à reconnaître lorsque vous avez suffisamment mangé ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q7_2" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_2" value="Parfois"> <span>Parfois</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_2" value="Difficilement"> <span>Difficilement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q7_2">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Avez-vous tendance à manger rapidement ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q7_3" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_3" value="Non"> <span>Non</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_3" value="Cela dépend des repas"> <span>Cela dépend des repas</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q7_3">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>4. Ressentez-vous parfois une culpabilité après avoir mangé certains aliments ou certains repas ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q7_4" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_4" value="Non"> <span>Non</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_4" value="Parfois"> <span>Parfois</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q7_4">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>5. Votre relation à l&#x27;alimentation a-t-elle parfois été ou est-elle actuellement source de difficultés ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q7_5" value="Oui par le passé"> <span>Oui par le passé</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_5" value="Oui actuellement"> <span>Oui actuellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_5" value="Non jamais"> <span>Non jamais</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_5" value="Je préfère en parler en consultation"> <span>Je préfère en parler en consultation</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q7_5" value="Je préfère ne pas répondre"> <span>Je préfère ne pas répondre</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q7_5">Effacer ce choix</button>
+          </fieldset>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-8">
+          <h2 id="questionnaire-section-8">8. Vos habitudes alimentaires et votre organisation</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Quels aliments consommez-vous régulièrement ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Féculents et céréales (pain, pâtes, riz, pommes de terre…)"> <span>Féculents et céréales (pain, pâtes, riz, pommes de terre…)</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Légumes"> <span>Légumes</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Fruits"> <span>Fruits</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Légumineuses (lentilles, pois chiches, haricots…)"> <span>Légumineuses (lentilles, pois chiches, haricots…)</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Viande et volaille"> <span>Viande et volaille</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Poissons et fruits de mer"> <span>Poissons et fruits de mer</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Œufs"> <span>Œufs</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_1" value="Produits laitiers ou alternatives végétales"> <span>Produits laitiers ou alternatives végétales</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q8_2">2. Avez-vous des aliments que vous n&#x27;aimez pas ou que vous ne souhaitez pas consommer ?</label>
+            <textarea id="q8_2" name="q8_2" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Cuisinez-vous régulièrement ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q8_3" value="Oui, quotidiennement"> <span>Oui, quotidiennement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_3" value="Plusieurs fois par semaine"> <span>Plusieurs fois par semaine</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_3" value="Occasionnellement"> <span>Occasionnellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_3" value="Rarement"> <span>Rarement</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q8_3">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q8_4">4. Comment organisez-vous vos courses et vos repas ? Qui fait les courses et les repas à la maison ?</label>
+            <textarea id="q8_4" name="q8_4" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>5. Mangez-vous régulièrement à l&#x27;extérieur ou commandez-vous des repas ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q8_5" value="Oui"> <span>Oui</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_5" value="Non"> <span>Non</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q8_5">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>6. Combien pensez-vous boire par jour ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q8_6" value="Moins de 1 litre"> <span>Moins de 1 litre</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_6" value="Entre 1 et 1,5 litre"> <span>Entre 1 et 1,5 litre</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_6" value="Entre 1,5 et 2 litres"> <span>Entre 1,5 et 2 litres</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q8_6" value="Plus de 2 litres"> <span>Plus de 2 litres</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q8_6">Effacer ce choix</button>
+          </fieldset>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>7. Quelles boissons consommez-vous habituellement ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Eau"> <span>Eau</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Café"> <span>Café</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Thé ou tisanes"> <span>Thé ou tisanes</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Sodas"> <span>Sodas</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Jus de fruits"> <span>Jus de fruits</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q8_7" value="Autres :"> <span>Autres :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q8_7_autre">Autre : précisez</label>
+            <textarea id="q8_7_autre" name="q8_7_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-9">
+          <h2 id="questionnaire-section-9">9. Votre poids et votre rapport au corps</h2>
+          <p class="questionnaire-intro">Nous abordons ici un sujet parfois sensible. Répondez uniquement aux questions avec lesquelles vous êtes à l&#x27;aise.</p>
+          <div class="questionnaire-question"><label for="q9_1">1. Quelle est votre taille ?</label>
+            <p class="questionnaire-hint" id="q9_1-help">Indiquez votre taille en cm.</p>
+            <input id="q9_1" name="q9_1" type="text" autocomplete="off" maxlength="60" aria-describedby="q9_1-help">
+          </div>
+          <div class="questionnaire-question"><label for="q9_2">2. Quel est votre poids actuel, si vous souhaitez le communiquer ?</label>
+            <p class="questionnaire-hint" id="q9_2-help">Indiquez votre poids en kg.</p>
+            <input id="q9_2" name="q9_2" type="text" autocomplete="off" maxlength="60" aria-describedby="q9_2-help">
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Votre poids a-t-il évolué au cours des dernières années ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q9_3" value="Plutôt stable"> <span>Plutôt stable</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_3" value="Augmentation progressive"> <span>Augmentation progressive</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_3" value="Diminution progressive"> <span>Diminution progressive</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_3" value="Variations importantes"> <span>Variations importantes</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q9_3">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q9_3_precision">Si vous le souhaitez, pouvez-vous préciser ?</label>
+            <textarea id="q9_3_precision" name="q9_3_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q9_4">4. Avez-vous déjà suivi des régimes ou entrepris des démarches pour modifier votre poids ?</label>
+            <textarea id="q9_4" name="q9_4" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q9_4_precision">Si oui, lesquels et comment les avez-vous vécus ?</label>
+            <textarea id="q9_4_precision" name="q9_4_precision" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>5. Quelle place occupe la balance dans votre quotidien ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="radio" name="q9_5" value="Je me pèse régulièrement"> <span>Je me pèse régulièrement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_5" value="Occasionnellement"> <span>Occasionnellement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_5" value="Rarement"> <span>Rarement</span></label>
+              <label class="questionnaire-choice"><input type="radio" name="q9_5" value="Je préfère ne pas me peser"> <span>Je préfère ne pas me peser</span></label>
+            </div>
+            <button type="button" class="questionnaire-clear" data-clear="q9_5">Effacer ce choix</button>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q9_6">6. Comment vous sentez-vous dans votre corps actuellement ?</label>
+            <textarea id="q9_6" name="q9_6" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q9_7">7. Y a-t-il des choses que vous aimeriez retrouver ou améliorer dans votre rapport à votre corps ?</label>
+            <textarea id="q9_7" name="q9_7" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section" aria-labelledby="questionnaire-section-10">
+          <h2 id="questionnaire-section-10">10. Pour terminer !</h2>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>1. Comment avez-vous connu mon activité ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_1" value="Bouche-à-oreille"> <span>Bouche-à-oreille</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_1" value="Instagram"> <span>Instagram</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_1" value="Site internet / recherche Google"> <span>Site internet / recherche Google</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_1" value="Recommandation d&#x27;un professionnel de santé"> <span>Recommandation d&#x27;un professionnel de santé</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_1" value="Autre :"> <span>Autre :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q10_1_autre">Autre : précisez</label>
+            <textarea id="q10_1_autre" name="q10_1_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q10_2">2. Qu&#x27;attendez-vous de notre première consultation ?</label>
+            <textarea id="q10_2" name="q10_2" rows="3" maxlength="1500"></textarea>
+          </div>
+          <fieldset class="questionnaire-question questionnaire-choices"><legend>3. Qu&#x27;aimeriez-vous particulièrement obtenir de cet accompagnement ?</legend>
+            <div class="questionnaire-choice-grid">
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Des conseils alimentaires personnalisés"> <span>Des conseils alimentaires personnalisés</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Mieux comprendre mes besoins nutritionnels"> <span>Mieux comprendre mes besoins nutritionnels</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Des idées de repas et d&#x27;organisation"> <span>Des idées de repas et d&#x27;organisation</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Un accompagnement dans la gestion de mon poids"> <span>Un accompagnement dans la gestion de mon poids</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Améliorer mon confort digestif"> <span>Améliorer mon confort digestif</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Mieux vivre les changements hormonaux"> <span>Mieux vivre les changements hormonaux</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Être accompagné(e) dans la durée"> <span>Être accompagné(e) dans la durée</span></label>
+              <label class="questionnaire-choice"><input type="checkbox" name="q10_3" value="Autre :"> <span>Autre :</span></label>
+            </div>
+          </fieldset>
+          <div class="questionnaire-question"><label for="q10_3_autre">Autre : précisez</label>
+            <textarea id="q10_3_autre" name="q10_3_autre" rows="3" maxlength="1500"></textarea>
+          </div>
+          <div class="questionnaire-question"><label for="q10_4">4. Y a-t-il quelque chose d&#x27;important que vous souhaiteriez me communiquer avant notre rencontre et que je n&#x27;aurais pas abordé dans ce questionnaire ?</label>
+            <textarea id="q10_4" name="q10_4" rows="3" maxlength="1500"></textarea>
+          </div>
+        </section>
+        <section class="questionnaire-section questionnaire-thanks">
+          <p>Merci d&#x27;avoir pris le temps de répondre à ces questions !</p>
+          <p>Vos réponses constituent un premier point de départ. Nous prendrons le temps d&#x27;échanger ensemble lors de notre première consultation pour approfondir les éléments importants et construire un accompagnement adapté à vos besoins, votre santé et votre quotidien.</p>
+          <p>À bientôt !</p>
+          <p>Emilie, votre diététicienne.</p>
+          <p>Votre santé, vos besoins, votre équilibre.</p>
+        </section>
+          <div class="questionnaire-submit">
+            <label class="questionnaire-choice"><input type="checkbox" name="privacy_read" required> <span>J’ai pris connaissance des informations relatives au traitement de mes réponses (obligatoire).</span></label>
+            <button class="button button-primary" type="submit" id="questionnaire-send" disabled>Envoyer mon questionnaire <span aria-hidden="true">→</span></button>
+          </div>
+        </fieldset>
+        <p id="questionnaire-status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </div>
+  </main>
+  <footer class="footer questionnaire-footer"><p>Émilie De Lima · Diététicienne-nutritionniste</p><a href="confidentialite.html">Confidentialité du site</a></footer>
+</body>
+</html>

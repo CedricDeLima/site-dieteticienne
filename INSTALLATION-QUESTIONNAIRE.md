@@ -1,0 +1,38 @@
+# Questionnaire de première consultation — activation (non déployé)
+
+La page `Questionnaire_première_consultation.html` reprend le questionnaire ODT, avec les champs nom, prénom et date de naissance. Elle n'est reliée à aucun menu du site. Les choix compatibles entre eux (objectifs, aliments, lieux de déjeuner, boissons, etc.) sont multiples ; les réponses exclusives utilisent des boutons radio avec effacement possible. Les questions facultatives peuvent rester vides.
+
+## Prérequis impératifs AVANT activation
+
+Ce dispositif collecte des données de santé nominatives. Ne pas l'utiliser avec de vrais patients tant que le cabinet n'a pas validé et documenté la conformité et la sécurité de **toute la chaîne** (hébergement et sous-traitants, serveur PHP, messagerie et stockage au cabinet, droits d'accès, durées de conservation, base juridique, information des personnes et exercice des droits, gestion des incidents). Vérifier que les services OVH réellement souscrits couvrent le périmètre HDS applicable ; une offre OVH ordinaire ou le simple chiffrement TLS/ZIP ne démontrent pas cette conformité. Vérifier également l'éventuel besoin d'un accès réservé aux patients invités et les mesures contre les abus. Aucun hébergement ni service de messagerie n'a été validé par ce commit.
+
+Références : [CNIL — données de santé et messagerie](https://www.cnil.fr/fr/donnees-de-sante-messagerie-electronique-et-fax), [CNIL — référentiel cabinets médicaux et paramédicaux](https://www.cnil.fr/sites/cnil/files/atoms/files/referentiel_-_cabinet.pdf), [ANS — hébergement des données de santé](https://gnius.esante.gouv.fr/fr/reglementation/fiches-reglementation/hebergement-des-donnees-de-sante-hds).
+
+L'envoi est bloqué par défaut. Ne pas activer seulement pour faire disparaître le message d'indisponibilité. La page affiche les questions mais désactive les champs avant un contrôle de disponibilité réussi. Le formulaire administratif existant reste indépendant. La page n'a pas de ressources externes (les polices utilisent les alternatives locales du CSS si les polices du site ne sont pas déjà disponibles), ni de sauvegarde locale des réponses, ni de suivi publicitaire.
+
+## Disposition attendue sur un environnement approuvé
+
+- Racine web (ex. `HOME/www/`) : la page HTML, `questionnaire.css`, `questionnaire.js` et `api/questionnaire.php`. Les fichiers communs CSS/images déjà en place restent inchangés.
+- **Hors de toutes les racines web**, `HOME/emi-questionnaire-private/` : copier uniquement le contenu du dossier source `questionnaire-private/`. Ne jamais publier ce dossier ni sa configuration. Vérifier qu'aucun autre virtual host ou alias ne donne un accès public à ce chemin. Restreindre les droits (dossier 0700, fichiers privés 0600 sous réserve des besoins du serveur).
+- PHP >= 8.2 (version maintenue), OpenSSL, ZipArchive/libzip avec AES-256 en écriture, Composer et PHPMailer. Dans le dossier privé exclusivement, installer les dépendances avec `composer install --no-dev --prefer-dist`, puis contrôler les versions et avis de sécurité. Le code de contact administratif n'est pas requis pour ce service.
+- Créer `config.php` à partir de `config.example.php` **dans ce dossier privé uniquement**. Renseigner les identifiants SMTP autorisés, vérifier le destinataire fixe `contact@emi-nutrition.fr`, les origines HTTPS et le certificat TLS. Ne jamais désactiver la vérification TLS.
+- Générer deux secrets différents de 32 octets (`php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'` exécuté deux fois dans un environnement privé). L'un est le mot de passe ZIP, l'autre la clé du limiteur de tentatives. Ne jamais les partager ici, les versionner ou les envoyer par e-mail. Conserver le mot de passe ZIP dans un gestionnaire de mots de passe autorisé et le communiquer au destinataire par un canal distinct et sécurisé.
+- Renseigner `privacy_notice` avec l'information patient validée pour ce traitement : responsable, finalités, base juridique applicable (dont données de santé), destinataires, hébergement, conservation et droits/modalités. Le champ est public, distinct des secrets. Prévoir une mise à jour de la politique de confidentialité avant mise en production si nécessaire.
+- Vérifier que le serveur ne journalise pas les corps POST, les traces contenant les arguments, les données SMTP ou les données en clair (y compris les couches intermédiaires, sauvegardes, dumps et outils de supervision). Configurer également la page pour empêcher la mise en cache des réponses et le cadrage par un site tiers via en-têtes HTTP appropriés (notamment CSP frame-ancestors 'none'). Le dossier des données techniques ne doit pas être sauvegardé sans contrôle. Le limiteur conserve des empreintes d'IP et horodatages ; organiser leur purge périodique et documenter la rétention. Les fichiers chiffrés temporaires ne contiennent aucun nom de patient dans leur nom ; vérifier leur suppression même après incident.
+- L'exécution du PHP ne stocke pas de copie applicative des réponses. Les réponses existent néanmoins temporairement en clair dans la mémoire du serveur et les deux fichiers déchiffrés existeront au poste du cabinet : protéger ces environnements. L'accès à la page est public si elle est publiée, malgré noindex.
+
+## Résultat de l'envoi
+
+Le DOCX et le CSV UTF-8 (séparateur point-virgule, une ligne par question, identifiants stables, réponses multiples séparées par une barre verticale) sont produits en mémoire, puis placés ensemble dans un ZIP AES-256. Les fichiers portent des noms génériques et le sujet/corps de l'e-mail ne contiennent pas l'identité ni les réponses du patient. Le CSV neutralise les valeurs commençant par des caractères susceptibles d'être interprétés comme formules. Le mot de passe est absent du mail. Aucune alternative en clair n'est prévue.
+
+Pour ouvrir le ZIP, utiliser un logiciel maintenu compatible ZIP AES-256 (par exemple 7-Zip), sur un poste sécurisé. La messagerie peut filtrer les archives chiffrées : vérifier la réception et l'ouverture avec un questionnaire **entièrement fictif**. Le message affiché au patient confirme uniquement l'acceptation SMTP, pas la livraison finale. Si l'envoi échoue ou n'est pas confirmé, le formulaire conserve les réponses à l'écran et conseille au patient de contacter le cabinet sans données de santé avant de réessayer.
+
+## Vérifications avant tout usage réel
+
+1. Sur un environnement homologué/de test, lancer `php -l api/questionnaire.php`, `php -l questionnaire-private/questionnaire-core.php`, puis `php tests/questionnaire-core.test.php` depuis une copie source privée ; les tests ne contactent pas SMTP. Vérifier également `node --check questionnaire.js`.
+2. Avec la configuration exemple (désactivée), vérifier que GET et POST ne permettent aucun envoi et que la page reste inactive. Valider le dispositif avec le cabinet avant d'activer les deux indicateurs `security_validated` et `enabled`.
+3. Tester un envoi fictif : présence du ZIP chiffré, impossibilité de lire les deux entrées sans le bon mot de passe, ouverture du DOCX et du CSV après déchiffrement, exactitude de toutes les réponses.
+4. Tester les champs obligatoires, une date invalide, les réponses longues, le refus d'une origine externe, les limites d'envoi et les scénarios d'échec. Ne pas tester avec des données réelles tant que les validations ne sont pas terminées.
+5. Contrôler le rendu mobile et ordinateur et l'accessibilité clavier. Si l'accès est retiré, remettre `enabled` à false et désactiver l'URL selon les procédures du cabinet. Ne pas communiquer l'URL à des patients avant validation.
+
+Ce commit n'effectue ni activation, ni déploiement, ni envoi d'e-mail.

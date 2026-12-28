@@ -1,0 +1,41 @@
+/* Styles propres au questionnaire de première consultation. */
+.questionnaire-header{min-height:76px;justify-content:center;position:static}
+.questionnaire-header .brand-mark{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;object-position:center 34%}
+.questionnaire-page{padding:42px 7% 76px;background:linear-gradient(155deg,var(--cream),var(--pale) 55%,var(--lilac))}
+.questionnaire-container{max-width:880px;margin:auto}
+.questionnaire-heading{margin-bottom:28px}
+.questionnaire-heading h1{max-width:none;font-size:clamp(34px,5vw,56px);line-height:1.15;margin:15px 0 24px}
+.questionnaire-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.3}
+.questionnaire-heading p:not(.section-kicker),.questionnaire-section p,.questionnaire-notice p{font-size:16px;line-height:1.65;color:var(--muted)}
+.questionnaire-heading .section-kicker{white-space:normal}
+.questionnaire-notice,.questionnaire-section,.questionnaire-submit{padding:clamp(16px,4vw,30px);border:1px solid #d6cadb;border-radius:14px;background:var(--cream);margin:0 0 20px;min-width:0}
+.questionnaire-notice{background:var(--lilac)}
+.questionnaire-notice h2,.questionnaire-section h2{font-size:clamp(24px,3vw,32px);line-height:1.25;color:var(--purple-deep);margin:0 0 16px}
+.questionnaire-notice p:last-child,.questionnaire-thanks p:last-child{margin-bottom:0}
+#questionnaire-availability{font-weight:600;color:var(--purple-deep)}
+.questionnaire-progress{margin:0 0 20px;padding:14px 18px;background:var(--pale);border:1px solid #d6cadb;border-radius:10px;display:grid;gap:6px;color:var(--purple-deep);font-size:15px;font-weight:600}
+.questionnaire-progress progress{width:100%;height:13px;accent-color:var(--purple-deep)}
+.questionnaire-page [hidden]{display:none!important}
+#questionnaire-fields,.questionnaire-choices{border:0;padding:0;margin:0;min-width:0}
+.questionnaire-question{margin:0 0 24px;min-width:0}
+.questionnaire-section .questionnaire-question:last-child{margin-bottom:0}
+.questionnaire-question>label,.questionnaire-choices legend{display:block;font-weight:600;color:var(--ink);font-size:16px;line-height:1.55;margin-bottom:8px;max-width:100%;padding:0}
+.questionnaire-required{font-size:14px;font-weight:500;color:var(--purple-deep)}
+.questionnaire-page input:not([type=checkbox]):not([type=radio]),.questionnaire-page textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--field-border);border-radius:7px;background:#fff;color:var(--ink);font:16px/1.5 var(--sans)}
+.questionnaire-page textarea{resize:vertical;min-height:96px}
+.questionnaire-page input[type=date]{max-width:300px;min-height:48px}
+.questionnaire-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.questionnaire-choice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #d6cadb;border-radius:7px;background:#fff;font-size:16px;line-height:1.45;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.questionnaire-choice input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:var(--purple-deep)}
+.questionnaire-choice:has(input:checked){border-color:var(--purple-deep);background:var(--lilac)}
+.questionnaire-clear{border:0;padding:8px 0;background:none;color:var(--purple-deep);font:600 14px/1.5 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.questionnaire-page .questionnaire-hint{margin:0 0 6px;font-size:14px}
+.questionnaire-submit{display:grid;gap:16px}
+.questionnaire-submit .button{justify-self:start;min-height:48px;max-width:100%;font-size:16px}
+.questionnaire-submit .button:disabled{opacity:.55;cursor:not-allowed}
+#questionnaire-status{font-size:16px;color:var(--purple-deep);font-weight:600;margin:0}
+#questionnaire-status:empty{display:none}
+.questionnaire-page :focus-visible{outline:2px solid var(--purple-deep);outline-offset:3px}
+.questionnaire-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.questionnaire-footer a{color:var(--purple-deep);text-decoration:underline;font-size:15px}
+@media(max-width:700px){.questionnaire-page{padding:30px 6% 52px}.questionnaire-choice-grid{grid-template-columns:1fr}.questionnaire-submit .button{width:100%;justify-self:stretch}.questionnaire-header{min-height:70px}}

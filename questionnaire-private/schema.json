@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "title": "1. Faisons connaissance !",
+      "fields": [
+        {
+          "id": "nom",
+          "label": "Nom",
+          "type": "text",
+          "required": true,
+          "number": "1",
+          "maxlength": 100
+        },
+        {
+          "id": "prenom",
+          "label": "Prénom",
+          "type": "text",
+          "required": true,
+          "maxlength": 100
+        },
+        {
+          "id": "date_naissance",
+          "label": "Date de naissance",
+          "type": "date",
+          "required": true
+        },
+        {
+          "id": "q1_2",
+          "label": "Quelle est votre situation professionnelle actuelle (en activité, sans emploi, en étude,..) ?",
+          "type": "textarea",
+          "required": false,
+          "number": "2",
+          "maxlength": 1500
+        },
+        {
+          "id": "q1_3",
+          "label": "Avez-vous des contraintes particulières dans votre quotidien ? (Horaires de travail décalés ou travail de nuit, déplacements professionnels, contraintes familiales...)",
+          "type": "textarea",
+          "required": false,
+          "number": "3",
+          "maxlength": 1500
+        },
+        {
+          "id": "q1_4",
+          "label": "Qu'est-ce qui vous amène à consulter aujourd'hui ?",
+          "type": "textarea",
+          "required": true,
+          "number": "4",
+          "maxlength": 1500
+        },
+        {
+          "id": "q1_5",
+          "label": "Quels sont vos objectifs ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Améliorer mon alimentation",
+            "Perdre du poids",
+            "Stabiliser mon poids",
+            "Retrouver de l'énergie et de la vitalité",
+            "Mieux vivre la périménopause ou la ménopause",
+            "Améliorer mon confort digestif",
+            "Améliorer mes performances physiques",
+            "Autre :"
+          ],
+          "number": "5"
+        },
+        {
+          "id": "q1_5_autre",
+          "label": "Autre : précisez",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q1_6",
+          "label": "Pouvez-vous m'en dire un peu plus sur ce que vous souhaitez améliorer ? Qu'est-ce qui est important pour vous ?",
+          "type": "textarea",
+          "required": false,
+          "number": "6",
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "2. Votre santé et vos antécédents",
+      "fields": [
+        {
+          "id": "q2_1",
+          "label": "Avez-vous des problèmes de santé ou des pathologies actuellement ?",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q2_1_precision",
+          "label": "Si oui, lesquels ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q2_2",
+          "label": "Avez-vous des antécédents médicaux ou chirurgicaux importants ?",
+          "type": "textarea",
+          "required": false,
+          "number": "2",
+          "maxlength": 1500
+        },
+        {
+          "id": "q2_3",
+          "label": "Prenez-vous actuellement des médicaments ? Si oui, lesquels et à quelle fréquence ?",
+          "type": "textarea",
+          "required": false,
+          "number": "3",
+          "maxlength": 1500
+        },
+        {
+          "id": "q2_4",
+          "label": "Prenez-vous des compléments alimentaires ? Si oui, lesquels ?",
+          "type": "textarea",
+          "required": false,
+          "number": "4",
+          "maxlength": 1500
+        },
+        {
+          "id": "q2_5",
+          "label": "Avez-vous récemment effectué des analyses biologiques ou un bilan sanguin ? Si oui, vous pourrez apporter vos résultats lors de notre rencontre si vous le souhaitez.",
+          "type": "textarea",
+          "required": false,
+          "number": "5",
+          "maxlength": 1500
+        },
+        {
+          "id": "q2_6",
+          "label": "Avez-vous des allergies ou intolérances alimentaires connues ?",
+          "type": "textarea",
+          "required": false,
+          "number": "6",
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "3. Votre digestion et votre confort digestif",
+      "fields": [
+        {
+          "id": "q3_1",
+          "label": "Comment décririez-vous votre transit intestinal ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Régulier",
+            "Plutôt lent (constipation)",
+            "Plutôt rapide (diarrhées)",
+            "Alternance constipation / diarrhées",
+            "Autre :"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q3_1_autre",
+          "label": "Autre : précisez",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q3_2",
+          "label": "Souffrez-vous de ballonnements ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Jamais ou rarement",
+            "Occasionnellement",
+            "Plusieurs fois par semaine",
+            "Quotidiennement"
+          ],
+          "number": "2"
+        },
+        {
+          "id": "q3_3",
+          "label": "Présentez-vous des douleurs abdominales ou des inconforts digestifs ? Si oui, pouvez-vous préciser ?",
+          "type": "textarea",
+          "required": false,
+          "number": "3",
+          "maxlength": 1500
+        },
+        {
+          "id": "q3_4",
+          "label": "Avez-vous des reflux gastriques ou des brûlures d'estomac ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non",
+            "Occasionnellement"
+          ],
+          "number": "4"
+        },
+        {
+          "id": "q3_5",
+          "label": "Avez-vous remarqué que certains aliments ou certaines situations influencent votre digestion ?",
+          "type": "textarea",
+          "required": false,
+          "number": "5",
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "4. Votre sommeil, votre stress et votre énergie",
+      "fields": [
+        {
+          "id": "q4_1",
+          "label": "Comment qualifieriez-vous la qualité de votre sommeil ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Très bonne",
+            "Bonne",
+            "Moyenne",
+            "Mauvaise"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q4_2",
+          "label": "Combien d'heures dormez-vous en moyenne sur 24 heures ?",
+          "type": "text",
+          "required": false,
+          "number": "2",
+          "help": "Indiquez une durée en heures.",
+          "maxlength": 60
+        },
+        {
+          "id": "q4_3",
+          "label": "Vous sentez-vous reposé(e) au réveil ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui, généralement",
+            "Parfois",
+            "Rarement"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q4_4",
+          "label": "Comment évalueriez-vous votre niveau de stress au quotidien ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Faible",
+            "Modéré",
+            "Important",
+            "Très important"
+          ],
+          "number": "4"
+        },
+        {
+          "id": "q4_5",
+          "label": "Ressentez-vous régulièrement de la fatigue ou des baisses d'énergie ? Si oui, à quels moments de la journée principalement ?",
+          "type": "textarea",
+          "required": false,
+          "number": "5",
+          "maxlength": 1500
+        },
+        {
+          "id": "q4_6",
+          "label": "Avez-vous remarqué un lien entre votre fatigue, votre sommeil, votre stress et votre alimentation ?",
+          "type": "textarea",
+          "required": false,
+          "number": "6",
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "5. Votre activité physique",
+      "fields": [
+        {
+          "id": "q5_1",
+          "label": "Comment décririez-vous votre activité physique au quotidien ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Plutôt sédentaire",
+            "Plutôt actif(ve)",
+            "Très actif(ve)"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q5_2",
+          "label": "Pratiquez-vous une activité sportive ? Si oui, laquelle, à quelle fréquence et pendant combien de temps ?",
+          "type": "textarea",
+          "required": false,
+          "number": "2",
+          "maxlength": 1500
+        },
+        {
+          "id": "q5_3",
+          "label": "Y a-t-il des difficultés ou des contraintes qui limitent votre activité physique ?",
+          "type": "textarea",
+          "required": false,
+          "number": "3",
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "6. Votre rythme alimentaire",
+      "fields": [
+        {
+          "id": "q6_1",
+          "label": "Prenez-vous habituellement un petit-déjeuner ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Tous les jours",
+            "Plusieurs fois par semaine",
+            "Rarement",
+            "Jamais"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q6_1_precision",
+          "label": "Si oui, que mangez-vous généralement ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_2",
+          "label": "Où et comment se déroule généralement votre déjeuner ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "À domicile",
+            "Au travail",
+            "À l'extérieur",
+            "Sur le pouce",
+            "Cela varie selon les jours"
+          ],
+          "number": "2"
+        },
+        {
+          "id": "q6_2_precision",
+          "label": "Que mangez-vous généralement ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_3",
+          "label": "Prenez-vous une collation ou un goûter dans l'après-midi ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui, régulièrement",
+            "Occasionnellement",
+            "Non"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q6_3_precision",
+          "label": "Si oui, que prenez-vous généralement ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_4",
+          "label": "Où et comment se déroule généralement votre dîner ?",
+          "type": "textarea",
+          "required": false,
+          "number": "4",
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_4_precision",
+          "label": "Que mangez-vous généralement ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_5",
+          "label": "Avez-vous l'habitude de grignoter entre les repas ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Jamais",
+            "Occasionnellement",
+            "Régulièrement",
+            "Très souvent"
+          ],
+          "number": "5"
+        },
+        {
+          "id": "q6_5_precision",
+          "label": "Si oui, à quels moments et dans quelles circonstances ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_6",
+          "label": "Vous arrive-t-il de sauter des repas ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "number": "6"
+        },
+        {
+          "id": "q6_6_precision",
+          "label": "Si oui, pour quelles raisons ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_7",
+          "label": "Avez-vous parfois l'impression de manger davantage en fin de journée que pendant le reste de la journée ?",
+          "type": "textarea",
+          "required": false,
+          "number": "7",
+          "maxlength": 1500
+        },
+        {
+          "id": "q6_8",
+          "label": "Vous arrive-t-il de manger sans ressentir réellement la faim, par ennui, stress, fatigue ou émotion ?",
+          "type": "textarea",
+          "required": false,
+          "number": "8",
+          "maxlength": 1500
+        }
+      ],
+      "intro": "J'aimerais maintenant mieux comprendre comment s'organisent vos repas au quotidien."
+    },
+    {
+      "title": "7. Votre rapport à la faim et à la satiété",
+      "fields": [
+        {
+          "id": "q7_1",
+          "label": "Arrivez-vous généralement à identifier vos sensations de faim ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui, facilement",
+            "Plus ou moins",
+            "Difficilement"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q7_2",
+          "label": "Arrivez-vous à reconnaître lorsque vous avez suffisamment mangé ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Parfois",
+            "Difficilement"
+          ],
+          "number": "2"
+        },
+        {
+          "id": "q7_3",
+          "label": "Avez-vous tendance à manger rapidement ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non",
+            "Cela dépend des repas"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q7_4",
+          "label": "Ressentez-vous parfois une culpabilité après avoir mangé certains aliments ou certains repas ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non",
+            "Parfois"
+          ],
+          "number": "4"
+        },
+        {
+          "id": "q7_5",
+          "label": "Votre relation à l'alimentation a-t-elle parfois été ou est-elle actuellement source de difficultés ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui par le passé",
+            "Oui actuellement",
+            "Non jamais",
+            "Je préfère en parler en consultation",
+            "Je préfère ne pas répondre"
+          ],
+          "number": "5"
+        }
+      ]
+    },
+    {
+      "title": "8. Vos habitudes alimentaires et votre organisation",
+      "fields": [
+        {
+          "id": "q8_1",
+          "label": "Quels aliments consommez-vous régulièrement ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Féculents et céréales (pain, pâtes, riz, pommes de terre…)",
+            "Légumes",
+            "Fruits",
+            "Légumineuses (lentilles, pois chiches, haricots…)",
+            "Viande et volaille",
+            "Poissons et fruits de mer",
+            "Œufs",
+            "Produits laitiers ou alternatives végétales"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q8_2",
+          "label": "Avez-vous des aliments que vous n'aimez pas ou que vous ne souhaitez pas consommer ?",
+          "type": "textarea",
+          "required": false,
+          "number": "2",
+          "maxlength": 1500
+        },
+        {
+          "id": "q8_3",
+          "label": "Cuisinez-vous régulièrement ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui, quotidiennement",
+            "Plusieurs fois par semaine",
+            "Occasionnellement",
+            "Rarement"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q8_4",
+          "label": "Comment organisez-vous vos courses et vos repas ? Qui fait les courses et les repas à la maison ?",
+          "type": "textarea",
+          "required": false,
+          "number": "4",
+          "maxlength": 1500
+        },
+        {
+          "id": "q8_5",
+          "label": "Mangez-vous régulièrement à l'extérieur ou commandez-vous des repas ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Oui",
+            "Non"
+          ],
+          "number": "5"
+        },
+        {
+          "id": "q8_6",
+          "label": "Combien pensez-vous boire par jour ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Moins de 1 litre",
+            "Entre 1 et 1,5 litre",
+            "Entre 1,5 et 2 litres",
+            "Plus de 2 litres"
+          ],
+          "number": "6"
+        },
+        {
+          "id": "q8_7",
+          "label": "Quelles boissons consommez-vous habituellement ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Eau",
+            "Café",
+            "Thé ou tisanes",
+            "Sodas",
+            "Jus de fruits",
+            "Autres :"
+          ],
+          "number": "7"
+        },
+        {
+          "id": "q8_7_autre",
+          "label": "Autre : précisez",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        }
+      ]
+    },
+    {
+      "title": "9. Votre poids et votre rapport au corps",
+      "fields": [
+        {
+          "id": "q9_1",
+          "label": "Quelle est votre taille ?",
+          "type": "text",
+          "required": false,
+          "number": "1",
+          "help": "Indiquez votre taille en cm.",
+          "maxlength": 60
+        },
+        {
+          "id": "q9_2",
+          "label": "Quel est votre poids actuel, si vous souhaitez le communiquer ?",
+          "type": "text",
+          "required": false,
+          "number": "2",
+          "help": "Indiquez votre poids en kg.",
+          "maxlength": 60
+        },
+        {
+          "id": "q9_3",
+          "label": "Votre poids a-t-il évolué au cours des dernières années ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Plutôt stable",
+            "Augmentation progressive",
+            "Diminution progressive",
+            "Variations importantes"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q9_3_precision",
+          "label": "Si vous le souhaitez, pouvez-vous préciser ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q9_4",
+          "label": "Avez-vous déjà suivi des régimes ou entrepris des démarches pour modifier votre poids ?",
+          "type": "textarea",
+          "required": false,
+          "number": "4",
+          "maxlength": 1500
+        },
+        {
+          "id": "q9_4_precision",
+          "label": "Si oui, lesquels et comment les avez-vous vécus ?",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q9_5",
+          "label": "Quelle place occupe la balance dans votre quotidien ?",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "Je me pèse régulièrement",
+            "Occasionnellement",
+            "Rarement",
+            "Je préfère ne pas me peser"
+          ],
+          "number": "5"
+        },
+        {
+          "id": "q9_6",
+          "label": "Comment vous sentez-vous dans votre corps actuellement ?",
+          "type": "textarea",
+          "required": false,
+          "number": "6",
+          "maxlength": 1500
+        },
+        {
+          "id": "q9_7",
+          "label": "Y a-t-il des choses que vous aimeriez retrouver ou améliorer dans votre rapport à votre corps ?",
+          "type": "textarea",
+          "required": false,
+          "number": "7",
+          "maxlength": 1500
+        }
+      ],
+      "intro": "Nous abordons ici un sujet parfois sensible. Répondez uniquement aux questions avec lesquelles vous êtes à l'aise."
+    },
+    {
+      "title": "10. Pour terminer !",
+      "fields": [
+        {
+          "id": "q10_1",
+          "label": "Comment avez-vous connu mon activité ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Bouche-à-oreille",
+            "Instagram",
+            "Site internet / recherche Google",
+            "Recommandation d'un professionnel de santé",
+            "Autre :"
+          ],
+          "number": "1"
+        },
+        {
+          "id": "q10_1_autre",
+          "label": "Autre : précisez",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q10_2",
+          "label": "Qu'attendez-vous de notre première consultation ?",
+          "type": "textarea",
+          "required": false,
+          "number": "2",
+          "maxlength": 1500
+        },
+        {
+          "id": "q10_3",
+          "label": "Qu'aimeriez-vous particulièrement obtenir de cet accompagnement ?",
+          "type": "checkbox",
+          "required": false,
+          "options": [
+            "Des conseils alimentaires personnalisés",
+            "Mieux comprendre mes besoins nutritionnels",
+            "Des idées de repas et d'organisation",
+            "Un accompagnement dans la gestion de mon poids",
+            "Améliorer mon confort digestif",
+            "Mieux vivre les changements hormonaux",
+            "Être accompagné(e) dans la durée",
+            "Autre :"
+          ],
+          "number": "3"
+        },
+        {
+          "id": "q10_3_autre",
+          "label": "Autre : précisez",
+          "type": "textarea",
+          "required": false,
+          "maxlength": 1500
+        },
+        {
+          "id": "q10_4",
+          "label": "Y a-t-il quelque chose d'important que vous souhaiteriez me communiquer avant notre rencontre et que je n'aurais pas abordé dans ce questionnaire ?",
+          "type": "textarea",
+          "required": false,
+          "number": "4",
+          "maxlength": 1500
+        }
+      ]
+    }
+  ]
+}

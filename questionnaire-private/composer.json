@@ -1,0 +1,11 @@
+{
+  "require": {
+    "php": ">=8.2",
+    "ext-openssl": "*",
+    "ext-zip": "*",
+    "phpmailer/phpmailer": "^7.0"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
