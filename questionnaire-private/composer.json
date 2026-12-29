@@ -2,10 +2,14 @@
   "require": {
     "php": ">=8.2",
     "ext-openssl": "*",
-    "ext-zip": "*",
+    "ext-zlib": "*",
+    "nelexa/zip": "4.2.0",
     "phpmailer/phpmailer": "^7.0"
   },
   "config": {
-    "sort-packages": true
+    "sort-packages": true,
+    "platform": {
+      "php": "8.2.0"
+    }
   }
 }

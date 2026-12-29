@@ -44,29 +44,79 @@ $docx = questionnaire_docx($rows);
 check(str_starts_with($docx, "PK\x03\x04"), 'OOXML zip');
 check(str_contains($docx, '&amp; &lt; &gt;'), 'XML metacharacters escaped');
 check(!questionnaire_config_valid(require __DIR__ . '/../questionnaire-private/config.example.php'), 'default disabled');
-if (class_exists(ZipArchive::class) && ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, true)) {
-    $dir = sys_get_temp_dir() . '/emi-test-' . bin2hex(random_bytes(8));
-    check(mkdir($dir, 0700), 'temporary private folder');
+// The production path must be safe with no native ZIP support.
+check(!questionnaire_encryption_ready(), 'missing PhpZip fails closed');
+require __DIR__ . '/../questionnaire-private/vendor/autoload.php';
+check(questionnaire_encryption_ready(), 'AES-256 synthetic round-trip');
+
+function check_archive(array $rows, string $title): void
+{
+    $password = bin2hex(random_bytes(32));
+    $expected = ['questionnaire.docx' => questionnaire_docx($rows, $title), 'questionnaire.csv' => questionnaire_csv($rows)];
+    $archive = questionnaire_archive($rows, $password, $title);
+    check($archive !== questionnaire_archive($rows, $password, $title), 'fresh randomness');
+    $zip = new \PhpZip\ZipFile();
     try {
-        $password = bin2hex(random_bytes(32));
-        $archive = questionnaire_archive($dir, $rows, $password);
-        check(count(scandir($dir)) === 2, 'temporary archive removed');
-        $file = $dir . '/encrypted.zip';
-        file_put_contents($file, $archive);
-        $zip = new ZipArchive();
-        check($zip->open($file) === true, 'encrypted archive opens');
-        check($zip->numFiles === 2, 'two files');
-        check($zip->getFromName('questionnaire.docx') === false, 'DOCX requires password');
-        check($zip->getFromName('questionnaire.csv') === false, 'CSV requires password');
-        $zip->setPassword($password);
-        check($zip->getFromName('questionnaire.docx') === $docx, 'DOCX decrypted');
-        check($zip->getFromName('questionnaire.csv') === $csv, 'CSV decrypted');
-        $zip->close();
-        unlink($file);
-    } finally { @unlink($dir . '/encrypted.zip'); rmdir($dir); }
-} else {
-    echo "SKIP: AES-256 ZipArchive unavailable\n";
+        $zip->openFromString($archive);
+        check($zip->getListFiles() === array_keys($expected), 'two generic filenames');
+        foreach ($expected as $name => $contents) {
+            $entry = $zip->getEntry($name);
+            check($entry->isEncrypted(), 'encrypted flag');
+            check($entry->getEncryptionMethod() === \PhpZip\Constants\ZipEncryptionMethod::WINZIP_AES_256, 'AES-256 method');
+            check($entry->getCompressedSize() === strlen($contents) + 28, 'encrypted stored size');
+            check(!str_contains($archive, $contents), 'no plaintext document in archive');
+        }
+    } finally { $zip->close(); }
+
+    // Reopen for each password and each file to avoid caching any decrypted contents.
+    foreach ([null, bin2hex(random_bytes(32)), $password] as $attempt) {
+        foreach ($expected as $name => $contents) {
+            $zip = new \PhpZip\ZipFile();
+            try {
+                $zip->openFromString($archive);
+                if ($attempt !== null) $zip->setReadPassword($attempt);
+                $decoded = null;
+                try { $decoded = $zip->getEntryContents($name); } catch (\PhpZip\Exception\ZipException) {}
+                if ($attempt === $password) check($decoded === $contents, 'correct password and intact entry');
+                else check($decoded === null, 'no read without correct password');
+            } finally { $zip->close(); }
+        }
+    }
+
+    // Independent decoder when the test machine has native AES read support.
+    // Production never relies on this extension.
+    if (class_exists(ZipArchive::class) && method_exists(ZipArchive::class, 'isEncryptionMethodSupported')
+        && ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, false)) {
+        $file = tempnam(sys_get_temp_dir(), 'emi-test-');
+        check($file !== false, 'synthetic archive temp file');
+        $native = new ZipArchive();
+        try {
+            check(file_put_contents($file, $archive) === strlen($archive), 'synthetic archive write');
+            check($native->open($file) === true, 'native decoder opens archive');
+            try {
+                check($native->numFiles === 2, 'native decoder sees both files');
+                foreach ($expected as $name => $contents) {
+                    check($native->statName($name)['encryption_method'] === ZipArchive::EM_AES_256, 'native decoder confirms AES-256');
+                    check($native->getFromName($name) === false, 'native decoder rejects no password');
+                }
+                check($native->setPassword($password), 'native password');
+                foreach ($expected as $name => $contents) {
+                    check($native->getFromName($name) === $contents, 'native decoder confirms exact content');
+                }
+            } finally { $native->close(); }
+        } finally { unlink($file); }
+        echo "Independent native AES-256 decoder passed: " . $title . "\n";
+    } else {
+        echo "Native AES decoder unavailable (PhpZip tests still mandatory).\n";
+    }
 }
+
+check_archive($rows, 'Questionnaire de première consultation');
+try {
+    questionnaire_archive($rows, '');
+    throw new LogicException('empty archive password accepted');
+} catch (RuntimeException $e) { check($e->getMessage() === 'archive_password', 'unsafe password refused'); }
+
 // Women's health profile: independent schema, optional medical answers and title.
 $femaleSchema = questionnaire_schema(__DIR__ . '/../questionnaire-private/schema-sante-femme.json');
 $femaleAnswers = [
@@ -90,4 +140,5 @@ check(str_contains(questionnaire_csv($femaleRows), 'Santé féminine'), 'female 
 check(str_contains(questionnaire_docx($femaleRows, 'Questionnaire de santé féminine'), 'Questionnaire de santé féminine'), 'female DOCX title');
 check(str_contains(questionnaire_docx($rows), 'Questionnaire de première consultation'), 'first DOCX title retained');
 check(!questionnaire_config_valid(require __DIR__ . '/../questionnaire-private/config-sante-femme.example.php'), 'female default disabled');
+check_archive($femaleRows, 'Questionnaire de santé féminine');
 echo "Questionnaire core checks passed (both profiles)\n";

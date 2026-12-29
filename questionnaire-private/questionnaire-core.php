@@ -204,35 +204,94 @@ function questionnaire_docx(array $rows, string $title = 'Questionnaire de premi
     ]);
 }
 
-/** Only an AES-256-encrypted ZIP reaches disk, in the private directory, then is removed. */
-function questionnaire_archive(string $private, array $rows, string $password, string $title = 'Questionnaire de première consultation'): string
+/**
+ * PhpZip 4.2.0: non-empty seekable memory streams and STORED entries avoid
+ * its plaintext php://temp input and compression buffers. Only ciphertext
+ * can spill to PHP's temporary storage; use restrictive permissions.
+ */
+function questionnaire_encrypted_zip(array $files, string $password): string
 {
-    if (!ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, true)) throw new RuntimeException('encryption');
+    if (preg_match('/\A[a-f0-9]{64}\z/', $password) !== 1 || !$files) {
+        throw new RuntimeException('archive_password');
+    }
+    $zip = new \PhpZip\ZipFile();
+    $streams = [];
     $mask = umask(0077);
-    try { $path = tempnam($private, 'questionnaire-'); } finally { umask($mask); }
-    if ($path === false) throw new RuntimeException('archive');
-    if (dirname($path) !== $private) { @unlink($path); throw new RuntimeException('archive_location'); }
-    $zip = new ZipArchive();
-    $opened = false;
     try {
-        if ($zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) throw new RuntimeException('archive_open');
-        $opened = true;
-        foreach (['questionnaire.docx' => questionnaire_docx($rows, $title), 'questionnaire.csv' => questionnaire_csv($rows)] as $name => $content) {
-            if (!$zip->addFromString($name, $content) || !$zip->setEncryptionName($name, ZipArchive::EM_AES_256, $password)) {
-                // Do not close/commit a partially unencrypted archive.
-                $zip->unchangeAll();
-                throw new RuntimeException('archive_encrypt');
+        foreach ($files as $name => $content) {
+            if ($content === '') throw new RuntimeException('archive_empty_entry');
+            $stream = fopen('php://memory', 'w+b');
+            if ($stream === false) throw new RuntimeException('archive_memory');
+            $streams[] = $stream;
+            if (fwrite($stream, $content) !== strlen($content) || !rewind($stream)) {
+                throw new RuntimeException('archive_memory');
             }
+            $zip->addFromStream($stream, $name, \PhpZip\Constants\ZipCompressionMethod::STORED);
         }
-        if (!$zip->close()) throw new RuntimeException('archive_close');
-        $opened = false;
-        $archive = file_get_contents($path);
-        if ($archive === false || $archive === '') throw new RuntimeException('archive_read');
+        // Apply the encryption explicitly AFTER adding all entries.
+        $zip->setPassword($password, \PhpZip\Constants\ZipEncryptionMethod::WINZIP_AES_256);
+        $archive = $zip->outputAsString();
+        if ($archive === '') throw new RuntimeException('archive_write');
+
+        // Fail closed on missing entries, wrong encryption mode or size.
+        // Do not decrypt patient documents on the server for this check.
+        $reader = new \PhpZip\ZipFile();
+        try {
+            $reader->openFromString($archive);
+            if ($reader->getListFiles() !== array_keys($files)) throw new RuntimeException('archive_entries');
+            foreach ($files as $name => $content) {
+                $entry = $reader->getEntry($name);
+                if (!$entry->isEncrypted()
+                    || $entry->getEncryptionMethod() !== \PhpZip\Constants\ZipEncryptionMethod::WINZIP_AES_256
+                    || $entry->getUncompressedSize() !== strlen($content)
+                    // Stored WinZip AES-256: 16-byte salt + 2-byte verifier + 10-byte authenticator.
+                    || $entry->getCompressedSize() !== strlen($content) + 28) {
+                    throw new RuntimeException('archive_encrypt');
+                }
+            }
+        } finally { $reader->close(); }
         return $archive;
     } finally {
-        if ($opened) { $zip->unchangeAll(); $zip->close(); }
-        @unlink($path);
+        try { $zip->close(); }
+        finally {
+            foreach ($streams as $stream) if (is_resource($stream)) fclose($stream);
+            umask($mask);
+        }
     }
+}
+
+/** Real synthetic round-trip, not merely an extension/version check. */
+function questionnaire_encryption_ready(): bool
+{
+    if (!extension_loaded('openssl') || !extension_loaded('zlib')) return false;
+    try {
+        // The memory-only input path below was checked against this exact release.
+        if (!class_exists(\Composer\InstalledVersions::class)
+            || !\Composer\InstalledVersions::isInstalled('nelexa/zip')
+            || \Composer\InstalledVersions::getVersion('nelexa/zip') !== '4.2.0.0'
+            || !class_exists(\PhpZip\ZipFile::class)) return false;
+        $password = bin2hex(random_bytes(32));
+        $files = ['probe-one.txt' => 'EMI AES probe one', 'probe-two.txt' => 'EMI AES probe two'];
+        $archive = questionnaire_encrypted_zip($files, $password);
+        $reader = new \PhpZip\ZipFile();
+        try {
+            $reader->openFromString($archive);
+            $reader->setReadPassword($password);
+            foreach ($files as $name => $content) {
+                if ($reader->getEntryContents($name) !== $content) return false;
+            }
+            return true;
+        } finally { $reader->close(); }
+    } catch (Throwable) { return false; }
+}
+
+/** Both documents are built in RAM and encrypted before SMTP. */
+function questionnaire_archive(array $rows, string $password, string $title = 'Questionnaire de première consultation'): string
+{
+    return questionnaire_encrypted_zip([
+        'questionnaire.docx' => questionnaire_docx($rows, $title),
+        'questionnaire.csv' => questionnaire_csv($rows),
+    ], $password);
 }
 
 function questionnaire_send(array $cfg, string $archive, string $subject = 'Nouveau questionnaire de première consultation'): void

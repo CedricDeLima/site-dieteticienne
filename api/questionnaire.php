@@ -51,11 +51,10 @@ try {
     }
     require_once $private . '/questionnaire-core.php';
     $cfg = require $private . '/' . $configFile;
-    if (!questionnaire_config_valid($cfg) || !in_array($origin, $cfg['origins'], true)
-        || !extension_loaded('openssl') || !class_exists(ZipArchive::class)
-        || !ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, true)) questionnaire_unavailable();
+    if (!questionnaire_config_valid($cfg) || !in_array($origin, $cfg['origins'], true)) questionnaire_unavailable();
     require_once $private . '/vendor/autoload.php';
-    if (!class_exists(\PHPMailer\PHPMailer\PHPMailer::class)) questionnaire_unavailable();
+    if (!class_exists(\PHPMailer\PHPMailer\PHPMailer::class)
+        || !questionnaire_encryption_ready()) questionnaire_unavailable();
     $schema = questionnaire_schema($private . '/' . $schemaFile);
 } catch (Throwable) { questionnaire_unavailable(); }
 
@@ -79,7 +78,7 @@ try {
 } catch (Throwable) { questionnaire_unavailable(); }
 try {
     $rows = questionnaire_rows($schema, $answers);
-    $archive = questionnaire_archive($private, $rows, $cfg['archive_password'], $title);
+    $archive = questionnaire_archive($rows, $cfg['archive_password'], $title);
     questionnaire_send($cfg, $archive, $subject);
 } catch (Throwable) {
     // Do not expose or log errors that could contain confidential data or paths.
